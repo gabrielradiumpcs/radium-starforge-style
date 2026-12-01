@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Gaming PCs | Radium design preview</title>
+<meta name="description" content="Design preview of a Radium PCs website. Not a store.">
+<link rel="icon" href="img/brand/ra-tile-black-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin+Condensed:wght@400;500;600;700&family=Lexend:wght@400;600;700;800&family=Oxanium:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?s1">
+<script>try{var m=location.search.match(/[?&]sale=([01])/);if(m)localStorage.setItem('rd-sale',m[1]);if(localStorage.getItem('rd-sale')!=='0')document.documentElement.classList.add('sale')}catch(e){document.documentElement.classList.add('sale')}</script>
+<script src="assets/data.js?s1" defer></script>
+<script src="assets/site.js?s1" defer></script>
+<style>
+/* gaming PCs, after starforgesystems.com/collections/gaming-pcs: a plum band with the title, a sticky GPU chip bar,
+   family cards with tier tabs, then the other PCs. Any filter switches to the flat grid. */
+.ctop{position:relative;isolation:isolate;padding-top:28px}
+.ctop::before{content:"";position:absolute;inset:0 0 auto 0;height:300px;background:linear-gradient(180deg,var(--line) 0%,var(--line) 60%,var(--bg) 100%);z-index:-1}
+.ctop .h1{font-size:30px;white-space:nowrap}
+.tr{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.view{width:280px;min-height:48px}
+.view button{min-height:38px}
+.fbar{position:sticky;top:64px;z-index:20;margin:16px calc(-1*var(--gut)) 0;padding:10px var(--gut);background:rgba(15,9,20,.92);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none}
+.fbar::-webkit-scrollbar{display:none}
+.fbar .chip{flex:none}
+.fbar .br{flex:none;display:inline-flex;align-items:center;height:40px;padding:0 10px;margin-left:8px;border:0;border-radius:8px;background:none;color:var(--ink);font:700 15px/1 var(--fl);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.fbar .br[aria-pressed="true"]{color:var(--or);box-shadow:inset 0 -2px 0 var(--or)}
+.fbar .dv{flex:none;width:1px;height:28px;background:var(--line2);margin:0 6px}
+.frow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:20px}
+.frow .grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.frow .lab{font-size:14px;margin-right:2px}
+.frow select.inp{width:auto;min-width:210px;height:44px;font-size:16px}
+.clr{font:400 15px/1 var(--fl);letter-spacing:.05em;background:none;border:0;padding:0 6px;min-height:44px;color:var(--or);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.qchip .ic{width:16px;height:16px}
+.pccs{display:grid;gap:16px;margin-top:24px}
+.more-h{margin:64px 0 0}
+.cnt2{margin-top:24px;font:400 15px/1 var(--fl);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+#res .grid{margin-top:16px}
+.none{padding:48px 0;display:grid;gap:20px;justify-items:start}
+@media (max-width:699px){
+  .frow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:16px calc(-1*var(--gut)) 0;padding:0 var(--gut)}
+  .frow::-webkit-scrollbar{display:none}
+  .frow .grp{flex-wrap:nowrap;flex:none}
+  .frow .lab{display:none}
+  .view{width:100%}
+}
+@media (min-width:700px){.pccs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){
+  .ctop{padding-top:44px}
+  .ctop .h1{font-size:48px}
+  .fbar{top:105px;margin:22px 0 0;padding:10px 16px;border:1px solid var(--line);border-radius:12px;width:fit-content;max-width:100%;background:rgba(15,9,20,.65)}
+  .frow{margin-top:24px}
+  .pccs{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
+  .more-h{margin-top:96px}
+  .pch{grid-template-columns:180px minmax(0,1fr);gap:20px}
+}
+</style>
+</head>
+<body data-nav="gaming">
+<div id="hdr"></div>
+<main id="main">
+<div class="ctop"><div class="wrap">
+  <div class="tr"><h1 class="h1">Gaming PCs</h1>
+    <div class="seg view" role="group" aria-label="View"><button type="button" data-view="fam" aria-pressed="true">By family</button><button type="button" data-view="all" aria-pressed="false">All PCs</button></div></div>
+  <div class="fbar" role="group" aria-label="Graphics card" id="fbar"></div>
+  <div class="frow" id="frow">
+    <div class="grp" role="group" aria-labelledby="g-screen"><span class="lab" id="g-screen">Screen</span><span class="chips" id="c-screen"></span></div>
+    <div class="grp" role="group" aria-labelledby="g-budget"><span class="lab" id="g-budget">Budget</span><span class="chips" id="c-budget"></span></div>
+    <div class="grp" id="c-q"></div>
+    <div class="grp"><label class="sr" for="sort">Sort</label><select class="inp" id="sort"></select><button class="clr" type="button" id="clr" hidden>Clear filters</button></div>
+  </div>
+  <section id="v-fam" aria-label="By family">
+    <div class="pccs" id="fams"></div>
+    <h2 class="h2 more-h">More gaming PCs</h2>
+    <div class="pccs" id="singles"></div>
+  </section>
+  <section id="v-all" aria-label="All PCs" hidden>
+    <p class="cnt2" id="count" aria-live="polite"></p>
+    <div id="res"></div>
+  </section>
+</div></div>
+</main>
+<div id="ftr"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var SCR = [[1080, '1080p'], [1440, '1440p'], [2160, '4K']], BUD = [['lt2', 'Under $2,000'], ['2to3', '$2,000 to $3,000'], ['gt3', '$3,000+']],
+      SORT = [['low', 'Price, low to high'], ['high', 'Price, high to low'], ['fps', 'Most fps']], GPU = [['nv', 'NVIDIA'], ['amd', 'AMD']];
+  var key = function (s) { return s.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  /* GPU model chips straight from the catalogue */
+  var MODELS = [];
+  RD.gaming.slice().sort(function (a, b) { return a.price - b.price; }).forEach(function (p) { var g = RD.gpuShort(p); if (!MODELS.some(function (m) { return m.g === g; })) MODELS.push({ g: g, k: key(g), nv: /^RTX/.test(g), v: RD.gpuParts(p).v }); });
+  MODELS.sort(function (a, b) { return (b.nv - a.nv) || (a.g < b.g ? -1 : 1); });
+  var st = { screen: +RD.param('screen') || 0, budget: RD.param('budget') || '', ship: RD.param('ship') === 'rts', sort: RD.param('sort') || 'low', q: (RD.param('q') || '').trim(), gpu: RD.param('gpu') || '', m: RD.param('m') || '' };
+  if (!GPU.some(function (g) { return g[0] === st.gpu; })) st.gpu = '';
+  if (!MODELS.some(function (m) { return m.k === st.m; })) st.m = '';
+  if (!SCR.some(function (s) { return s[0] === st.screen; })) st.screen = 0;
+  if (!BUD.some(function (b) { return b[0] === st.budget; })) st.budget = '';
+  if (!SORT.some(function (s) { return s[0] === st.sort; })) st.sort = 'low';
+  function gpuOk(p) { return (!st.gpu || (st.gpu === 'nv' ? /^RTX/.test(p.gpu) : /^RX/.test(p.gpu))) && (!st.m || key(RD.gpuShort(p)) === st.m); }
+  function filtered() { return !!(st.screen || st.budget || st.ship || st.q || st.gpu || st.m); }
+  var view = RD.param('view') === 'all' || filtered() || RD.param('sort') ? 'all' : 'fam';
+
+  /* by family: Starforge collection cards with tier tabs */
+  RD.$('#fams').innerHTML = RD.families.map(function (f) { return RD.pcCard(f); }).join('');
+  RD.$('#singles').innerHTML = RD.singles.map(function (p) { return RD.pcCard(p); }).join('');
+
+  function chip(attr, val, label, on) { return '<button class="chip" type="button" ' + attr + '="' + val + '" aria-pressed="' + on + '">' + label + '</button>'; }
+  function bud(p) { return st.budget === 'lt2' ? p.price < 2000 : st.budget === '2to3' ? p.price >= 2000 && p.price <= 3000 : st.budget === 'gt3' ? p.price > 3000 : true; }
+  function fpsOf(p) { return p.fps.fn[st.screen ? RD.resIdx[st.screen] : RD.resIdx[p.tier]]; }
+  function list() {
+    var l = st.q ? RD.search(st.q).products.filter(function (p) { return p.type !== 'w'; }) : RD.gaming.slice();
+    l = l.filter(function (p) { return (!st.screen || p.tier === st.screen) && bud(p) && gpuOk(p) && (!st.ship || p.ship === 'rts'); });
+    l.sort(function (a, b) {
+      if (st.sort === 'high') return b.price - a.price;
+      if (st.sort === 'fps') return (fpsOf(b) - fpsOf(a)) || (a.price - b.price);
+      return a.price - b.price;
+    });
+    return l;
+  }
+  function url() {
+    var u = new URLSearchParams();
+    if (view === 'all') {
+      if (st.screen) u.set('screen', st.screen);
+      if (st.budget) u.set('budget', st.budget);
+      if (st.gpu) u.set('gpu', st.gpu);
+      if (st.m) u.set('m', st.m);
+      if (st.ship) u.set('ship', 'rts');
+      if (st.sort !== 'low') u.set('sort', st.sort);
+      if (st.q) u.set('q', st.q);
+      if (!u.toString()) u.set('view', 'all');
+    }
+    history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : ''));
+  }
+  function chips() {
+    var bar = '<button class="chip" type="button" data-allgpu aria-pressed="' + !(st.gpu || st.m) + '">All GPUs</button>';
+    [['nv', 'NVIDIA', true], ['amd', 'AMD', false]].forEach(function (b) {
+      bar += '<button class="br" type="button" data-gpu="' + b[0] + '" aria-pressed="' + (st.gpu === b[0]) + '">' + b[1] + '</button>';
+      bar += MODELS.filter(function (m) { return m.nv === b[2]; }).map(function (m) { return chip('data-m', m.k, RD.esc(m.v), st.m === m.k); }).join('');
+    });
+    bar += '<span class="dv" aria-hidden="true"></span>' + chip('data-ship', 'rts', 'Ready to ship', st.ship);
+    RD.$('#fbar').innerHTML = bar;
+    RD.$('#c-screen').innerHTML = SCR.map(function (s) { return chip('data-screen', s[0], s[1], st.screen === s[0]); }).join('');
+    RD.$('#c-budget').innerHTML = BUD.map(function (b) { return chip('data-budget', b[0], b[1], st.budget === b[0]); }).join('');
+    RD.$('#c-q').innerHTML = st.q ? '<button class="chip qchip on" type="button" data-q aria-label="Remove search: ' + RD.esc(st.q) + '">“' + RD.esc(st.q) + '”' + RD.icon('close') + '</button>' : '';
+    RD.$('#sort').innerHTML = SORT.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === st.sort ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('');
+    RD.$('#clr').hidden = !filtered();
+  }
+  function setView(v) {
+    view = v;
+    RD.$('#v-fam').hidden = v !== 'fam'; RD.$('#v-all').hidden = v !== 'all';
+    RD.$$('[data-view]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === v); });
+    render();
+  }
+  function render() {
+    chips();
+    if (view === 'all') {
+      var l = list();
+      RD.$('#count').textContent = l.length + (l.length === 1 ? ' PC' : ' PCs');
+      RD.$('#res').innerHTML = l.length ? '<div class="grid four">' + l.map(function (p) { return RD.tile(p, st.screen ? { res: st.screen } : {}); }).join('') + '</div>'
+        : '<div class="none"><p class="h3">No PCs match</p><button class="btn ghost inline" type="button" data-clear>Clear filters</button></div>';
+    }
+    url();
+  }
+  document.addEventListener('click', function (e) {
+    var vb = e.target.closest('[data-view]');
+    if (vb) { setView(vb.getAttribute('data-view')); return; }
+    var t = e.target.closest('#fbar button,#frow button,[data-clear]');
+    if (!t) return;
+    var f = null, v;
+    if (t.hasAttribute('data-allgpu')) { st.gpu = ''; st.m = ''; f = '[data-allgpu]'; }
+    else if (t.hasAttribute('data-gpu')) { v = t.getAttribute('data-gpu'); st.gpu = st.gpu === v ? '' : v; st.m = ''; f = '[data-gpu="' + v + '"]'; }
+    else if (t.hasAttribute('data-m')) { v = t.getAttribute('data-m'); st.m = st.m === v ? '' : v; st.gpu = ''; f = '[data-m="' + v + '"]'; }
+    else if (t.hasAttribute('data-screen')) { v = +t.getAttribute('data-screen'); st.screen = st.screen === v ? 0 : v; f = '[data-screen="' + v + '"]'; }
+    else if (t.hasAttribute('data-budget')) { v = t.getAttribute('data-budget'); st.budget = st.budget === v ? '' : v; f = '[data-budget="' + v + '"]'; }
+    else if (t.hasAttribute('data-ship')) { st.ship = !st.ship; f = '[data-ship]'; }
+    else if (t.hasAttribute('data-q')) { st.q = ''; }
+    else if (t.id === 'clr' || t.hasAttribute('data-clear')) { st.screen = 0; st.budget = ''; st.ship = false; st.q = ''; st.gpu = ''; st.m = ''; }
+    else return;
+    setView(filtered() ? 'all' : view);
+    if (f) { var el = RD.$(f); if (el) el.focus(); }
+  });
+  RD.$('#sort').addEventListener('change', function (e) { st.sort = e.target.value; setView('all'); RD.$('#sort').focus(); });
+  setView(view);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Find your PC | Radium design preview</title>
+<meta name="description" content="Design preview of a Radium PCs website. Not a store.">
+<link rel="icon" href="img/brand/ra-tile-black-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin+Condensed:wght@400;500;600;700&family=Lexend:wght@400;600;700;800&family=Oxanium:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?s1">
+<script>try{var m=location.search.match(/[?&]sale=([01])/);if(m)localStorage.setItem('rd-sale',m[1]);if(localStorage.getItem('rd-sale')!=='0')document.documentElement.classList.add('sale')}catch(e){document.documentElement.classList.add('sale')}</script>
+<script src="assets/data.js?s1" defer></script>
+<script src="assets/site.js?s1" defer></script>
+<style>
+.qz{padding-top:20px;min-height:calc(100vh - 57px - 200px)}
+.qz .side{display:none}
+.qz h1:focus{outline:none}
+.qz .opts{grid-template-columns:1fr;gap:10px;margin-top:24px}
+.qz .o{min-height:68px;font-size:19px;padding:0 20px}
+.bar3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 22px;max-width:360px}
+.bar3 i{height:4px;border-radius:2px;background:var(--rule)}
+.bar3 i.on{background:var(--ink)}
+.qz .o{min-height:64px;padding:12px 18px;font-size:19px;border-radius:12px;transition:box-shadow .15s}
+.back{margin:8px 0 0 -6px}
+.res .still{aspect-ratio:1/1;margin:0 calc(var(--gut) * -1);border-radius:0;background:var(--well)}
+.res .info{padding-top:20px}
+.res .near{color:var(--ink2);margin-bottom:6px}
+.res .fps{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-top:18px}
+.res .fps b{font:300 64px/1 var(--f);letter-spacing:-.03em}
+.res .fps span{font-size:16px;color:var(--ink2)}
+.res .meta{display:grid;gap:4px;margin-top:18px}
+.res .meta .price{font-size:32px}
+.res .btn{margin-top:22px}
+.res .more{margin-top:64px}
+.res .more h2{margin-bottom:24px}
+.res .again{margin-top:24px;margin-left:-6px}
+@media (min-width:700px){
+  .qz .opts{grid-template-columns:1fr 1fr}
+  .res .still{margin:0;border-radius:6px}
+}
+@media (min-width:1024px){
+  .qz{padding-top:48px;min-height:640px}
+  .qz.ask{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:center}
+  .qz .side{display:block;order:2}
+  .qz .side .still{aspect-ratio:4/3}
+  .qz .opts{grid-template-columns:1fr 1fr;gap:12px;margin-top:36px}
+  .qz .opts.three{grid-template-columns:1fr 1fr 1fr}
+  .qz .o{min-height:84px;font-size:22px}
+  .res{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,1fr);gap:64px;align-items:start}
+  .res .info{padding-top:8px}
+  .res .fps b{font-size:96px}
+  .res .meta .price{font-size:44px}
+  .res .btn{max-width:320px}
+  .res .more{grid-column:1/-1;margin-top:80px}
+  .res .more .grid{grid-template-columns:1fr 1fr 1fr}
+  .res .again{grid-column:1/-1}
+}
+</style>
+</head>
+<body data-nav="build">
+<div id="hdr"></div>
+<main id="main" class="wrap">
+  <div id="qz" class="qz" aria-live="polite"></div>
+</main>
+<div id="ftr"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var root = RD.$('#qz');
+  var STEPS = [
+    { k: 'play', q: 'What do you play?', still: 'hero', opts: [['fn', 'Fortnite'], ['cs2', 'CS2'], ['mr', 'Marvel Rivals'], ['bf6', 'Battlefield 6'], ['all', 'A bit of everything']] },
+    { k: 'screen', q: 'Which screen?', still: 'gpuh', opts: [['1080', '1080p'], ['1440', '1440p'], ['2160', '4K']] },
+    { k: 'budget', q: 'What’s your budget?', still: 'gpus', opts: [['lt2', 'Under $2,000'], ['2to3', '$2,000 to $3,000'], ['gt3', '$3,000+']] }
+  ];
+  var GAMES = ['fn', 'cs2', 'mr', 'bf6'];
+  var BAND = { lt2: function (p) { return p.price < 2000; }, '2to3': function (p) { return p.price >= 2000 && p.price < 3000; }, gt3: function (p) { return p.price >= 3000; } };
+  var valid = { play: ['fn', 'cs2', 'mr', 'bf6', 'all'], screen: ['1080', '1440', '2160'], budget: ['lt2', '2to3', 'gt3'] };
+
+  function read() {
+    var a = {}; STEPS.forEach(function (s) { var v = RD.param(s.k); if (v && valid[s.k].indexOf(v) > -1) a[s.k] = v; });
+    // an answer only counts if every earlier one is present
+    var out = {}; for (var i = 0; i < STEPS.length; i++) { if (!a[STEPS[i].k]) break; out[STEPS[i].k] = a[STEPS[i].k]; }
+    return out;
+  }
+  function go(a, replace) {
+    var q = STEPS.filter(function (s) { return a[s.k]; }).map(function (s) { return s.k + '=' + a[s.k]; }).join('&');
+    var url = location.pathname + (q ? '?' + q : '');
+    history[replace ? 'replaceState' : 'pushState'](null, '', url);
+    render();
+  }
+  // fps a PC gets for the answer (for "everything": the lowest of the four games)
+  function fpsOf(p, a) {
+    var i = RD.resIdx[a.screen];
+    if (a.play !== 'all') return p.fps[a.play][i];
+    return Math.min.apply(null, GAMES.map(function (g) { return p.fps[g][i]; }));
+  }
+  function worstGame(p, a) {
+    var i = RD.resIdx[a.screen], best = 'fn', lo = 1e9;
+    GAMES.forEach(function (g) { if (p.fps[g][i] < lo) { lo = p.fps[g][i]; best = g; } });
+    return best;
+  }
+  function recommend(a) {
+    var pool = RD.gaming.filter(BAND[a.budget]);
+    var target = a.screen === '2160' ? 60 : 144;
+    var ok = pool.filter(function (p) { return fpsOf(p, a) >= target; }).sort(function (x, y) { return x.price - y.price; });
+    var byFps = pool.slice().sort(function (x, y) { return fpsOf(y, a) - fpsOf(x, a) || x.price - y.price; });
+    var pick = ok[0] || byFps[0], close = !ok[0];
+    var alts = byFps.filter(function (p) { return p !== pick; }).slice(0, 2);
+    return { pick: pick, close: close, alts: alts };
+  }
+
+  function renderAsk(step, a) {
+    var s = STEPS[step], st = RD.D.stills[s.still];
+    var opts = s.opts.map(function (o) { return '<button class="o" type="button" data-v="' + o[0] + '" aria-pressed="false">' + RD.esc(o[1]) + '</button>'; }).join('');
+    root.className = 'qz ask';
+    root.innerHTML = '<div><div class="bar3" aria-hidden="true">' + STEPS.map(function (x, i) { return '<i' + (i <= step ? ' class="on"' : '') + '></i>'; }).join('') + '</div><h1 class="h1" tabindex="-1">' + RD.esc(s.q) + '</h1>' +
+      '<div class="opts' + (s.opts.length === 3 ? ' three' : '') + '" role="group" aria-label="' + RD.esc(s.q) + '">' + opts + '</div>' +
+      (step ? '<button class="tlink muted back" type="button" id="back" style="margin-top:20px">Back</button>' : '') + '</div>' +
+      '<div class="side"><span class="still">' + RD.img(st, { eager: true }) + '</span></div>';
+    RD.$$('.o', root).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var n = {}; STEPS.slice(0, step).forEach(function (x) { n[x.k] = a[x.k]; }); n[s.k] = b.getAttribute('data-v');
+        b.setAttribute('aria-pressed', 'true'); go(n);
+      });
+    });
+    var bk = RD.$('#back', root);
+    if (bk) bk.addEventListener('click', function () { var n = {}; STEPS.slice(0, step - 1).forEach(function (x) { n[x.k] = a[x.k]; }); go(n); });
+  }
+
+  function renderResult(a) {
+    var r = recommend(a), p = r.pick, ship = RD.ship(p), res = RD.resName[a.screen];
+    var fp = fpsOf(p, a);
+    var gname = a.play === 'all' ? '' : RD.D.games.filter(function (g) { return g.k === a.play; })[0].name;
+    var line = a.play === 'all' ? 'fps at ' + res + ' in the slowest of four games, estimated' : 'fps in ' + gname + ' at ' + res + ', estimated';
+    function tileOf(q) { return RD.tile(q, { res: +a.screen, game: a.play === 'all' ? worstGame(q, a) : a.play }); }
+    root.className = 'qz res';
+    root.innerHTML =
+      '<a class="still" href="' + RD.url(p) + '" aria-label="' + RD.esc(p.name) + '">' + RD.img(p.img, { eager: true }) + RD.runLg(p) + '</a>' +
+      '<div class="info">' +
+        (r.close ? '<p class="near">Closest in your budget</p>' : '') +
+        '<h1 class="h1" tabindex="-1">' + RD.esc(p.name) + '</h1>' +
+        '<p class="lead muted" style="margin-top:6px">' + RD.esc(RD.specs(p)) + '</p>' +
+        '<p class="fps"><b>' + fp + '</b><span>' + RD.esc(line) + '</span></p>' +
+        '<div class="meta"><p class="price">' + RD.fmt(p.price) + RD.S + '</p><p class="muted">' + RD.esc(ship.range) + RD.S + '</p></div>' +
+        '<a class="btn" href="' + RD.url(p) + '">Shop this PC</a>' +
+        '<button class="tlink muted again" type="button" id="again" style="margin-top:12px">Start over</button>' +
+      '</div>' +
+      '<section class="more" aria-labelledby="mh"><h2 class="h2" id="mh">Two more that fit</h2><div class="grid">' + r.alts.map(tileOf).join('') + '</div></section>';
+    RD.$('#again', root).addEventListener('click', function () { go({}); });
+  }
+
+  function render() {
+    var a = read(), step = 0;
+    while (step < STEPS.length && a[STEPS[step].k]) step++;
+    if (step === STEPS.length) renderResult(a); else renderAsk(step, a);
+    var h = RD.$('h1', root); if (h) h.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('popstate', render);
+  render();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Custom PC | Radium design preview</title>
+<meta name="description" content="Design preview of a Radium PCs website. Not a store.">
+<link rel="icon" href="img/brand/ra-tile-black-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin+Condensed:wght@400;500;600;700&family=Lexend:wght@400;600;700;800&family=Oxanium:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?s1">
+<script>try{var m=location.search.match(/[?&]sale=([01])/);if(m)localStorage.setItem('rd-sale',m[1]);if(localStorage.getItem('rd-sale')!=='0')document.documentElement.classList.add('sale')}catch(e){document.documentElement.classList.add('sale')}</script>
+<script src="assets/data.js?s1" defer></script>
+<script src="assets/site.js?s1" defer></script>
+<script src="assets/builder-data.js?s1" defer></script>
+<script src="assets/builder.js?s1" defer></script>
+<style>
+/* the builder: one page of steps, phone first. Running total, ship date and warranty always in view */
+.bh{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center;padding-top:16px}
+.bh .im{aspect-ratio:1/1;border-radius:6px;overflow:hidden;background:var(--well)}
+.bh .im img{width:100%;height:100%;object-fit:cover}
+.bh h1{font:500 28px/1.1 var(--f);letter-spacing:-.02em}
+.bh p{font-size:15px;color:var(--ink2);margin-top:6px}
+.ok{display:flex;align-items:center;gap:8px;font-size:15px;margin-top:8px;color:var(--ink)}
+.ok svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fp{margin-top:22px;padding:16px;border-radius:10px;background:var(--card);box-shadow:inset 0 0 0 1px var(--rule)}
+.fp h2{font:500 17px/1.2 var(--f)}
+.fp .seg{margin-top:12px}
+.fpg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.fpg b{display:block;font:500 26px/1.05 var(--f);letter-spacing:-.01em}
+.fpg span{font-size:14px;color:var(--ink2)}
+.fp .nf{margin-top:12px;font-size:15px;color:var(--ink2)}
+.steps{margin-top:26px;border-top:1px solid var(--rule)}
+.st{border-bottom:1px solid var(--rule)}
+.st>summary{display:grid;grid-template-columns:1fr auto 18px;gap:12px;align-items:center;min-height:64px;cursor:pointer;list-style:none;padding:8px 0}
+.st>summary::-webkit-details-marker{display:none}
+.st .sl{font:500 18px/1.2 var(--f)}
+.st .sl small{display:block;font:400 15px/1.3 var(--f);color:var(--ink2);margin-top:2px}
+.st .ic{width:18px;height:18px;transition:transform .2s}
+.st[open]>summary .ic{transform:rotate(90deg)}
+.st .body{padding:0 0 20px}
+.st .hint{font-size:15px;color:var(--ink2);margin:0 0 12px}
+.grp-h{font:500 15px/1.2 var(--f);margin:14px 0 8px;color:var(--ink)}
+.ol{display:grid;gap:8px}
+.op{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;min-height:64px;padding:8px 12px 8px 8px;border-radius:10px;border:0;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);text-align:left;cursor:pointer;color:var(--ink);width:100%}
+.op:hover{box-shadow:inset 0 0 0 1px var(--line2)}
+.op[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--or);background:var(--ot)}
+.op .pi{width:52px;height:52px;border-radius:6px;background:#fff;overflow:hidden;display:grid;place-items:center}
+.op .pi img{width:100%;height:100%;object-fit:contain}
+.op .pi.none{background:var(--bg2);font-size:14px;color:var(--ink2)}
+.op .nm{font:500 16px/1.25 var(--f)}
+.op .meta{display:block;font:400 14px/1.3 var(--f);color:var(--ink2);margin-top:2px}
+.op .tag{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--ink);font:500 14px/1.3 var(--f)}
+.op .d{font:500 16px/1.2 var(--f);white-space:nowrap;text-align:right}
+.op .d small{display:block;font:400 14px/1.2 var(--f);color:var(--ink2)}
+.sum{display:none}
+.sum h2{font:500 20px/1.2 var(--f)}
+.sum dl,.bsheet dl{display:grid;grid-template-columns:110px 1fr;margin-top:12px;border-top:1px solid var(--rule);font-size:15px}
+.sum dt,.sum dd,.bsheet dt,.bsheet dd{padding:8px 0;border-bottom:1px solid var(--rule)}
+.sum dt,.bsheet dt{color:var(--ink2);padding-right:10px}
+.bsheet dl{margin-top:4px}
+.tot2{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.tot2 b{font:500 32px/1 var(--f);letter-spacing:-.01em}
+.sub2{font-size:15px;color:var(--ink2);margin-top:6px}
+.acts2{display:grid;gap:10px;margin-top:16px}
+.bbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--rule);padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom))}
+.bbar .r1{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bbar .tv{background:none;border:0;padding:0;text-align:left;cursor:pointer;color:var(--ink);min-height:44px}
+.bbar .tv b{display:block;font:500 24px/1.1 var(--f)}
+.bbar .tv span{font-size:14px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+.bbar .btn{width:150px;height:52px;flex:none}
+.bbar .r2{font-size:14px;color:var(--ink2);margin-top:4px}
+body{padding-bottom:120px}
+.bsheet{inset:auto 0 0 0;max-height:88vh;border-radius:16px 16px 0 0;transform:translateY(100%)}
+.bsheet .in{overflow-y:auto;padding:0 20px 24px}
+.miss{padding:60px 0;display:grid;gap:20px;justify-items:start}
+@media (min-width:1024px){
+  body{padding-bottom:0}
+  .bbar{display:none}
+  .lay{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:64px;align-items:start}
+  .bh{grid-template-columns:1fr;padding-top:24px}
+  .bh .im{display:none}
+  .bh h1{font-size:44px;font-weight:400}
+  .sum{display:block;position:sticky;top:140px;padding-top:24px}
+  .sum .im{aspect-ratio:1/1;border-radius:6px;overflow:hidden;background:var(--well);margin-bottom:16px;max-width:240px}
+  .sum .im img{width:100%;height:100%;object-fit:cover}
+  .fpg b{font-size:34px}
+  .op{grid-template-columns:64px 1fr auto}
+  .op .pi{width:64px;height:64px}
+}
+</style>
+</head>
+<body data-nav="build">
+<div id="hdr"></div>
+<main id="main" class="wrap"><div id="bld"></div></main>
+<div class="bbar" id="bbar" hidden></div>
+<div id="ftr"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var X = RBX, esc = RD.esc, D = RD.D, $ = RD.$, $$ = RD.$$;
+  var b = X.base(RD.param('base') || 'nova-custom-pc');
+  if (!b) { $('#bld').innerHTML = '<div class="miss"><h1 class="h2">We couldn’t find that build</h1><a class="btn" href="custom-pc-builder-radium-pcs.html">Pick a starting build</a></div>'; return; }
+  document.title = b.n + ' custom | Radium design preview';
+  var editId = RD.param('edit'), editLine = editId && RD.cart.get(editId);
+  var dec = X.decode(b, (editLine && editLine.cb && editLine.cb.code) || RD.param('b') || '');
+  var sel = dec.sel, war = +(dec.ex.war || 3), theme = dec.ex.tp || '';
+  if (!X.fits('mb', sel.mb, sel)) sel = X.withCpu(b, sel, sel.cpu).sel;
+  var res = X.gpuInfo(sel.gpu).tier, games = D.games;
+  var WAR = D.up.war, THEMES = D.themes;
+  var steps = X.steps(b);
+
+  function extraCents() { var w = WAR.filter(function (x) { return x.v === war; })[0]; var t = THEMES.filter(function (x) { return x.id === theme; })[0]; return (w ? w.add * 100 : 0) + (t ? t.price * 100 : 0); }
+  function total() { return X.total(b, sel, extraCents()); }
+  function code() { return X.encode(sel, ['war.' + war].concat(theme ? ['tp.' + theme] : [])); }
+  function optCents(k, idx) { return X.cents(b, k, idx); }
+  function opts(s) {
+    var l = s.opts.filter(function (o) { return X.fits(s.k, o[0], sel); }).slice();
+    if (!s.req) l.unshift([-1, 0]);
+    return l;
+  }
+  /* the difference shown is exactly what the whole-dollar total will move by */
+  function deltaFor(s, idx) {
+    var n, swapped = [];
+    if (s.k === 'cpu') { var r = X.withCpu(b, sel, idx); n = r.sel; swapped = r.swapped; }
+    else { n = {}; for (var k in sel) n[k] = sel[k]; n[s.k] = idx; }
+    var before = Math.round(total() / 100), after = Math.round(X.total(b, n, extraCents()) / 100);
+    return { c: (after - before) * 100, swapped: swapped };
+  }
+  function metaFor(k, idx) {
+    if (idx < 0) return k === 'os' ? 'Install your own' : '';
+    var a = X.part(idx).a;
+    if (k === 'cpu' || k === 'mb') return [a.so, a.mem].filter(Boolean).join(', ');
+    if (k === 'gpu') { var g = X.gpuInfo(idx); if (!g.fps) return 'No fps estimate yet'; return g.fps.cs2[RD.resIdx[res]] + ' fps in CS2 at ' + X.tierName[res] + ', estimated'; }
+    return '';
+  }
+  function optBtn(s, o, rec) {
+    var idx = o[0], on = sel[s.k] === idx, p = idx >= 0 ? X.part(idx) : null, d = deltaFor(s, idx);
+    var name = idx >= 0 ? p.name.replace(/\s-\s(Black)$/i, '') : (s.k === 'os' ? 'No Windows' : 'None');
+    var sw = d.swapped.length ? '<span class="meta">Includes a ' + d.swapped.map(function (k) { return k === 'mb' ? 'board' : 'memory'; }).join(' and ') + ' that fit</span>' : '';
+    return '<button class="op" type="button" data-k="' + s.k + '" data-v="' + idx + '" aria-pressed="' + on + '">' +
+      '<span class="pi' + (p && p.img ? '' : ' none') + '">' + (p && p.img ? '<img src="' + p.img + '" alt="" loading="lazy">' : (idx < 0 ? 'None' : '')) + '</span>' +
+      '<span><span class="nm">' + esc(name) + '</span>' + (metaFor(s.k, idx) ? '<span class="meta">' + esc(metaFor(s.k, idx)) + '</span>' : '') + sw + (rec === idx && !on ? '<span class="tag">Recommended</span>' : '') + '</span>' +
+      '<span class="d">' + (on ? 'Selected' : X.delta(d.c)) + '</span></button>';
+  }
+  function stepBody(s) {
+    var rec = X.recommended(b, s.k, sel), l = opts(s);
+    if (s.k === 'gpu') {
+      return [1080, 1440, 2160].map(function (t) {
+        var g = l.filter(function (o) { return (X.R.G[o[0]] || [1080])[0] === t; }).sort(function (x, y) { return x[1] - y[1]; });
+        return g.length ? '<h3 class="grp-h">' + X.tierName[t] + '</h3><div class="ol">' + g.map(function (o) { return optBtn(s, o, rec); }).join('') + '</div>' : '';
+      }).join('');
+    }
+    var hint = s.k === 'mb' ? '<p class="hint">Only boards that fit your processor are shown.</p>' : s.k === 'ram' ? '<p class="hint">Only memory that fits your board is shown.</p>' : '';
+    return hint + '<div class="ol">' + l.sort(function (x, y) { return x[0] < 0 ? -1 : y[0] < 0 ? 1 : x[1] - y[1]; }).map(function (o) { return optBtn(s, o, rec); }).join('') + '</div>';
+  }
+  function extraSteps() {
+    var w = '<details class="st" data-step="war"><summary><span class="sl">Warranty<small data-cur="war"></small></span><span></span>' + RD.icon('chev') + '</summary><div class="body"><div class="ol">' +
+      WAR.map(function (x) { return '<button class="op" type="button" data-war="' + x.v + '" aria-pressed="false"><span class="pi none">' + x.v + ' yr</span><span><span class="nm">' + x.label + ', parts and labour</span></span><span class="d" data-wd="' + x.v + '"></span></button>'; }).join('') + '</div></div></details>';
+    var t = '<details class="st" data-step="tp"><summary><span class="sl">Theme pack<small data-cur="tp"></small></span><span></span>' + RD.icon('chev') + '</summary><div class="body"><p class="hint">Grills for every fan, charms in the box.</p><div class="ol">' +
+      [{ id: '', name: 'None', price: 0 }].concat(THEMES).map(function (x) { return '<button class="op" type="button" data-tp="' + x.id + '" aria-pressed="false"><span class="pi' + (x.img ? '' : ' none') + '">' + (x.img ? '<img src="' + D.cdn + x.img + '?width=160" alt="" loading="lazy" style="object-fit:cover">' : 'None') + '</span><span><span class="nm">' + x.name + '</span></span><span class="d" data-td="' + x.id + '"></span></button>'; }).join('') + '</div></div></details>';
+    return w + t;
+  }
+
+  $('#bld').innerHTML = '<nav aria-label="Breadcrumb" style="padding-top:16px"><a class="link" href="custom-pc-builder-radium-pcs.html" style="font-size:15px;font-weight:400">Custom PC builder</a></nav>' +
+    '<div class="lay"><div>' +
+      '<div class="bh"><span class="im"><img src="' + X.photo(b, 400) + '" alt="' + esc(b.n) + ' case" fetchpriority="high"></span><div><h1>' + esc(b.n) + ' custom</h1><p>Assembled, cable managed and stress tested in Yarraville.</p><p class="ok">' + RD.icon('check') + 'All parts fit</p></div></div>' +
+      '<section class="fp" aria-labelledby="fp-h"><h2 id="fp-h">Estimated fps with <span data-gpu></span></h2><div class="seg" role="group" aria-label="Screen">' + [1080, 1440, 2160].map(function (r) { return '<button type="button" data-res="' + r + '" aria-pressed="false">' + X.tierName[r] + '</button>'; }).join('') + '</div><div data-fps></div></section>' +
+      '<div class="steps">' + steps.map(function (s, i) { return '<details class="st" data-step="' + s.k + '"' + (i === 0 ? ' open' : '') + '><summary><span class="sl">' + s.label + '<small data-cur="' + s.k + '"></small></span><span></span>' + RD.icon('chev') + '</summary><div class="body" data-body="' + s.k + '"></div></details>'; }).join('') + extraSteps() + '</div>' +
+    '</div><aside class="sum" aria-label="Your build" id="sum"></aside></div>';
+  var bar = $('#bbar'); bar.hidden = false;
+  document.body.insertAdjacentHTML('beforeend', '<div class="sheet bsheet" id="bsheet" role="dialog" aria-modal="true" aria-label="Your build"><div class="sheet-h"><h2>Your build</h2><button class="ib" type="button" data-close aria-label="Close">' + RD.icon('close') + '</button></div><div class="in" id="bsin"></div></div>');
+
+  function summaryHTML(withPhoto) {
+    var rows = steps.map(function (s) { return '<dt>' + s.label + '</dt><dd>' + esc(sel[s.k] < 0 ? (s.k === 'os' ? 'No Windows' : 'None') : X.short(s.k, sel[s.k])) + '</dd>'; }).join('') +
+      '<dt>Warranty</dt><dd>' + war + ' years</dd>' + (theme ? '<dt>Theme pack</dt><dd>' + esc(THEMES.filter(function (x) { return x.id === theme; })[0].name) + '</dd>' : '');
+    return (withPhoto ? '<span class="im"><img src="' + X.photo(b, 400) + '" alt=""></span><h2>Your build</h2>' : '') + '<dl>' + rows + '</dl>' +
+      '<div class="tot2"><span>Total</span><b>' + X.money(total()) + '</b></div><p class="sub2">' + X.ship() + '. ' + war + '-year warranty. GST included.</p>' +
+      '<div class="acts2"><button class="btn" type="button" data-add>' + (editLine ? 'Update cart' : 'Add to cart') + '</button><button class="btn ghost" type="button" data-share>Save and share</button></div>';
+  }
+  function render() {
+    steps.forEach(function (s) {
+      $('[data-body="' + s.k + '"]').innerHTML = stepBody(s);
+      $('[data-cur="' + s.k + '"]').textContent = sel[s.k] < 0 ? (s.k === 'os' ? 'No Windows' : 'None') : X.short(s.k, sel[s.k]);
+    });
+    $('[data-cur="war"]').textContent = war + ' years';
+    $('[data-cur="tp"]').textContent = theme ? THEMES.filter(function (x) { return x.id === theme; })[0].name : 'None';
+    var wc = (WAR.filter(function (x) { return x.v === war; })[0] || WAR[0]).add;
+    WAR.forEach(function (x) { var on = x.v === war; $('[data-war="' + x.v + '"]').setAttribute('aria-pressed', on); $('[data-wd="' + x.v + '"]').textContent = on ? 'Selected' : X.delta((x.add - wc) * 100); });
+    var tc = theme ? THEMES.filter(function (x) { return x.id === theme; })[0].price : 0;
+    [''].concat(THEMES.map(function (x) { return x.id; })).forEach(function (id) { var on = id === theme, pr = id ? THEMES.filter(function (x) { return x.id === id; })[0].price : 0; $('[data-tp="' + id + '"]').setAttribute('aria-pressed', on); $('[data-td="' + id + '"]').textContent = on ? 'Selected' : X.delta((pr - tc) * 100); });
+    var g = X.gpuInfo(sel.gpu);
+    $('[data-gpu]').textContent = X.short('gpu', sel.gpu);
+    $$('[data-res]').forEach(function (x) { x.setAttribute('aria-pressed', +x.dataset.res === res); });
+    $('[data-fps]').innerHTML = g.fps ? '<div class="fpg">' + games.map(function (gm) { return '<div><b>' + g.fps[gm.k][RD.resIdx[res]] + '</b><span>' + gm.name + '</span></div>'; }).join('') + '</div>'
+      : '<p class="nf">No fps estimate for this card yet. It suits ' + X.tierName[g.tier] + ' screens.</p>';
+    $('#sum').innerHTML = summaryHTML(true);
+    $('#bsin').innerHTML = summaryHTML(false);
+    bar.innerHTML = '<div class="r1"><button class="tv" type="button" data-sheet><b>' + X.money(total()) + '</b><span>View build</span></button><button class="btn" type="button" data-add>' + (editLine ? 'Update cart' : 'Add to cart') + '</button></div><p class="r2">' + X.ship() + '. ' + war + '-year warranty.</p>';
+    history.replaceState(null, '', 'custom-pc.html?base=' + b.h + '&b=' + code() + (editLine ? '&edit=' + editId : ''));
+  }
+
+  function addToCart() {
+    var parts = steps.filter(function (s) { return sel[s.k] >= 0; }).map(function (s) { return [s.label, X.part(sel[s.k]).name]; });
+    parts.unshift(['Case', X.part(b.c).name]);
+    parts.push(['Warranty', war + ' years, parts and labour']);
+    if (theme) parts.push(['Theme pack', THEMES.filter(function (x) { return x.id === theme; })[0].name]);
+    RD.cart.addCustom({ name: b.n + ' custom', spec: X.spec(b, sel), img: X.photo(b, 300), url: 'custom-pc.html?base=' + b.h + '&b=' + code(), code: code(), total: total(), war: war, parts: parts }, editLine ? editId : null);
+    RD.close(true); RD.openCart();
+  }
+
+  document.addEventListener('click', function (e) {
+    var t;
+    if ((t = e.target.closest('.op[data-k]'))) {
+      var k = t.dataset.k, v = +t.dataset.v;
+      if (k === 'cpu') {
+        var prev = JSON.parse(JSON.stringify(sel)), r = X.withCpu(b, sel, v); sel = r.sel; render();
+        if (r.swapped.length) RD.toast('Board and memory changed to fit', function () { sel = prev; render(); });
+      } else { sel[k] = v; if (k === 'gpu') res = X.gpuInfo(v).tier; render(); }
+      return;
+    }
+    if ((t = e.target.closest('[data-war]'))) { war = +t.dataset.war; render(); return; }
+    if ((t = e.target.closest('[data-tp]'))) { theme = t.dataset.tp; render(); return; }
+    if ((t = e.target.closest('[data-res]'))) { res = +t.dataset.res; render(); return; }
+    if (e.target.closest('[data-add]')) { addToCart(); return; }
+    if (e.target.closest('[data-sheet]')) { RD.open('bsheet'); return; }
+    if (e.target.closest('[data-share]')) {
+      var url = location.href;
+      try { navigator.clipboard.writeText(url).then(function () { RD.toast('Link to this build copied'); }, function () { RD.toast('Link saved in the address bar'); }); } catch (x) { RD.toast('Link saved in the address bar'); }
+    }
+  });
+  render();
+});
+</script>
+</body>
+</html>

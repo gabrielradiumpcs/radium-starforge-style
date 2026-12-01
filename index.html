@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Gaming PCs, built in Yarraville | Radium design preview</title>
+<meta name="description" content="Design preview of a Radium PCs website. Not a store.">
+<link rel="icon" href="img/brand/ra-tile-black-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin+Condensed:wght@400;500;600;700&family=Lexend:wght@400;600;700;800&family=Oxanium:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?s1">
+<link rel="preload" as="image" href="https://radiumpcs.com.au/cdn/shop/files/DSC07010.png?width=1800">
+<script>try{var m=location.search.match(/[?&]sale=([01])/);if(m)localStorage.setItem('rd-sale',m[1]);if(localStorage.getItem('rd-sale')!=='0')document.documentElement.classList.add('sale')}catch(e){document.documentElement.classList.add('sale')}</script>
+<script src="assets/data.js?s1" defer></script>
+<script src="assets/site.js?s1" defer></script>
+<style>
+/* home, section for section after starforgesystems.com: hero carousel, featured bundle, families, fact, gear tiles,
+   the difference, add-on bundles, blog, FAQ */
+.hero{position:relative;height:600px;overflow:hidden;background:var(--bg)}
+.hero .hs{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.hero .hs.on{opacity:1;visibility:visible}
+.hero .hs>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .hs::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,9,20,0) 35%,rgba(15,9,20,.82) 70%,var(--bg) 100%)}
+.hero .tx{position:absolute;left:0;right:0;bottom:64px;z-index:1;text-align:center;padding:0 var(--gut)}
+.hero h1,.hero h2{font:800 40px/1.02 var(--fd);letter-spacing:.01em;color:var(--or);text-wrap:balance}
+.hero .sub{margin-top:12px;font:600 18px/1.25 var(--fd);color:#FFE3C4}
+.hero .bt{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+.hero .bt .btn{height:44px;padding:0 20px}
+.hero .bt .btn.ghost{color:#FFE3C4;border-color:#FFE3C4;background:var(--bg)}
+.dots{position:absolute;left:0;right:0;bottom:18px;z-index:2;display:flex;justify-content:center;gap:4px}
+.dots button{width:28px;height:28px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+.dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink2)}
+.dots button[aria-current="true"] i{background:var(--or);border-color:var(--or)}
+/* featured bundle: big image over a bordered card, thumbnail strip */
+.fb{position:relative}
+.fb .art{position:relative;z-index:1;width:min(78%,320px);margin:0 auto -64px;aspect-ratio:1/1;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 30px 80px -24px var(--glow)}
+.fb .art img{width:100%;height:100%;object-fit:cover}
+.fb .cd{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:84px 0 0}
+.fb .ci{padding:0 20px 20px}
+.fb .lab{color:var(--ink)}
+.fb .nm{display:block;margin-top:10px;font:700 30px/1.15 var(--fd);letter-spacing:.02em}
+.fb .r1{display:grid;gap:8px;margin-top:14px}
+.fb .ed{font:400 14px/1.3 var(--fl);letter-spacing:.08em;text-transform:uppercase;color:var(--lav)}
+.fb .pr{text-align:left}
+.fb .pr b{display:block;font:500 18px/1.2 var(--fl);letter-spacing:.06em}
+.fb .pr .ap{font-size:15px}
+.fb .ds{display:none;margin-top:18px;font-size:19px;line-height:1.45}
+.fb .ft{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.fb .ft a{display:flex;align-items:center;justify-content:center;min-height:60px;font:400 16px/1.2 var(--fl);letter-spacing:.05em;color:var(--or);text-align:center;padding:0 8px}
+.fb .ft a+a{border-left:1px solid var(--line)}
+.fb .ft a:hover{background:var(--panel)}
+.strip{display:flex;margin-top:28px;border:1px solid var(--line);border-radius:8px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.strip::-webkit-scrollbar{display:none}
+.strip button{position:relative;flex:none;display:flex;align-items:center;gap:12px;height:72px;padding:0 18px 0 8px;border:0;background:none;color:var(--ink);cursor:pointer;font:500 15px/1.2 var(--fl);letter-spacing:.03em;white-space:nowrap}
+.strip button+button{border-left:1px solid var(--line)}
+.strip img{width:52px;height:52px;border-radius:6px;object-fit:cover;background:#fff}
+.strip button[aria-pressed="true"]{color:var(--or)}
+.strip button[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--or)}
+/* families: an accordion on phones, a swiper of full cards from tablet up */
+@media (max-width:699px){.fams.swipe{display:grid;grid-auto-flow:row;gap:12px;overflow:visible;margin:0;padding:0}.fams+.sbar{display:none}}
+.sec-h .rt{display:flex;align-items:center;gap:20px}
+/* fact block (in place of the press quote) */
+.fact{text-align:center}
+.fact p.big{max-width:900px;margin:18px auto 0;font:700 24px/1.35 var(--fd);letter-spacing:.01em;text-wrap:balance}
+.fact .who{margin-top:16px;font:500 17px/1.3 var(--fd)}
+/* gear tiles */
+.gt2{position:relative;display:flex;flex-direction:column;margin-top:96px;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:-24px 16px 24px rgba(0,0,0,.4)}
+.gt2 .im{display:grid;place-items:center;height:190px;margin:-96px 16px 0}
+.gt2 .im img{max-width:100%;max-height:176px;object-fit:contain;filter:drop-shadow(0 18px 30px rgba(124,77,255,.35))}
+.gt2 .im img.lt{border-radius:10px;max-height:170px;filter:none;box-shadow:0 18px 40px -12px var(--glow)}
+.gt2 .bd{padding:18px 20px 22px}
+.gt2 h3{font:600 20px/1.3 var(--fd);letter-spacing:.03em}
+.gt2 .lab{margin-top:10px;font-size:14px}
+.gt2 .go{display:flex;align-items:center;justify-content:center;min-height:60px;margin-top:auto;border-top:1px solid var(--line);font:400 16px/1 var(--fl);letter-spacing:.05em;color:var(--or)}
+.gt2:hover .go{background:var(--panel)}
+.gt2:hover h3{color:var(--or)}
+/* the difference */
+.dif{text-align:center}
+.dif .h2{margin-top:14px}
+.dif ul{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:820px;margin:36px auto 0}
+.dif li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:150px;padding:16px 12px;border:2px solid transparent;border-radius:24px;background:linear-gradient(150deg,rgba(47,43,106,.2),var(--bg)) padding-box,linear-gradient(150deg,var(--line),var(--bg)) border-box;font:400 15px/1.3 var(--fl);letter-spacing:.03em;text-align:center}
+.dif li .ic{width:48px;height:48px;stroke-width:1.5}
+/* add-on bundles */
+.bn{position:relative;display:flex;flex-direction:column;margin-top:110px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.bn .im{display:block;width:min(70%,240px);aspect-ratio:1/1;margin:-110px auto 0;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 30px 70px -22px var(--glow)}
+.bn .im img{width:100%;height:100%;object-fit:cover}
+.bn .bd{padding:22px 22px 18px}
+.bn h3{font:600 20px/1.3 var(--fd);letter-spacing:.02em}
+.bn .lab{margin-top:8px;font-size:14px}
+.bn .pz{margin-top:18px;font:500 18px/1.2 var(--fl);letter-spacing:.06em}
+.bn .ap{display:block;font-size:15px;margin-top:2px}
+.bn .go{display:flex;align-items:center;justify-content:center;min-height:60px;margin-top:auto;border-top:1px solid var(--line);font:400 16px/1 var(--fl);letter-spacing:.05em;color:var(--or)}
+.bn:hover .go{background:var(--panel)}
+/* blog cards */
+.bc2{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.bc2 .still{aspect-ratio:16/10;border-radius:0}
+.bc2 .bd{padding:18px 20px 22px}
+.bc2 h3{margin-top:10px;font:600 19px/1.35 var(--fd);letter-spacing:.02em}
+.bc2:hover h3{color:var(--or)}
+.bc2 .lab{font-size:14px}
+/* FAQ */
+.faq .lab.lv{font-size:14px}
+.faq .h2{margin-top:8px}
+.faq .cols{display:grid;gap:24px;margin-top:28px}
+.care{align-self:start;padding:22px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.care h3{display:flex;align-items:center;gap:10px;font:600 20px/1.3 var(--fd)}
+.care h3 .ic{color:var(--lav)}
+.care p{margin-top:8px;color:var(--ink2)}
+.care .link{margin-top:8px;text-transform:uppercase}
+.qa{border-bottom:1px solid var(--line)}
+.qa summary{display:grid;grid-template-columns:36px 1fr 44px;align-items:center;gap:8px;min-height:72px;padding:12px 0;cursor:pointer;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa .n{font:500 16px/1 var(--fl);color:var(--ink2)}
+.qa[open] .n{color:var(--or)}
+.qa h3{font:700 19px/1.3 var(--f)}
+.qa .pl{justify-self:end;width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center}
+.qa .pl .ic{width:16px;height:16px;transition:transform .2s}
+.qa[open] .pl .ic{transform:rotate(45deg)}
+.qa p{padding:0 44px 22px 44px;color:var(--ink2);font-size:18px;max-width:70ch}
+.faq .link{margin-top:12px;text-transform:uppercase}
+@media (min-width:700px){
+  .hero{height:640px}
+  .hero h1,.hero h2{font-size:52px}
+  .dif ul{grid-template-columns:repeat(4,1fr)}
+  .fact p.big{font-size:28px}
+}
+@media (min-width:1024px){
+  .hero{height:780px;margin-top:-65px}
+  .hero .hs::after{background:linear-gradient(90deg,rgba(15,9,20,.86) 0%,rgba(15,9,20,.55) 34%,rgba(15,9,20,0) 62%),linear-gradient(180deg,rgba(15,9,20,0) 70%,var(--bg) 100%)}
+  .hero .tx{top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;text-align:left;max-width:1200px;margin:0 auto;padding:64px var(--gut) 0}
+  .hero h1,.hero h2{font-size:64px;line-height:1;max-width:620px}
+  .hero .sub{font-size:18px;max-width:520px}
+  .hero .bt{justify-content:flex-start;margin-top:24px}
+  .dots{bottom:28px}
+  .fb .stage{display:grid;grid-template-columns:480px minmax(0,1fr);align-items:center;min-height:540px;max-width:1300px;margin:0 auto}
+  .fb .art{grid-column:1;grid-row:1;width:480px;margin:0;align-self:center}
+  .fb .cd{grid-column:1/-1;grid-row:1;margin-left:320px;padding:40px 0 0;max-width:848px}
+  .fb .ci{padding:0 48px 28px 200px}
+  .fb .lab{font-size:16px}
+  .fb .nm{font-size:40px;margin-top:14px}
+  .fb .r1{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+  .fb .pr{text-align:right}
+  .fb .ds{display:block}
+  .fb .ft{padding-left:170px}
+  .fb .ft a{min-height:64px}
+  .fb .ft a:first-child{border-left:1px solid var(--line)}
+  .strip{margin-top:40px}
+  .gt2 .im{height:200px}
+  .fact p.big{font-size:32px;line-height:1.35}
+  .faq .cols{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px;margin-top:36px}
+  .qa h3{font-size:22px}
+}
+</style>
+</head>
+<body data-nav="" class="home">
+<div id="hdr"></div>
+<main id="main">
+  <section class="hero" aria-roledescription="carousel" aria-label="Highlights" id="hero"></section>
+
+  <section class="sec wrap" aria-label="Featured bundle">
+    <div class="fb" id="fb"></div>
+    <div class="strip" role="group" aria-label="Bundles" id="strip"></div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="fam-h" id="families">
+    <div class="sec-h"><div><span class="lab">Performance for every budget</span><h2 class="h2" id="fam-h">Gaming PC families</h2></div>
+      <div class="rt"><a class="link" href="gaming-pcs.html" id="all-n">View all gaming PCs</a><span id="fam-arr"></span></div></div>
+    <div data-swipe="fams"><div class="fams swipe" id="fams"></div><div class="sbar"><i></i></div></div>
+  </section>
+
+  <section class="sec wrap fact" aria-label="From the workshop">
+    <span class="lab lt">From the workshop</span>
+    <p class="big">Every Radium PC is built at our Yarraville workshop and covered for 3 years, parts and labour.</p>
+    <p class="who">207 Hyde St, Yarraville VIC</p>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="gear-h">
+    <div class="sec-h"><div><span class="lab">Finish the desk</span><h2 class="h2" id="gear-h">Complete your setup</h2></div><div class="rt"><a class="link" href="gear.html" id="gear-n">All gear</a><span id="gear-arr"></span></div></div>
+    <div data-swipe="gear"><div class="swipe four" id="gcat"></div><div class="sbar"><i></i></div></div>
+  </section>
+
+  <section class="sec wrap dif" aria-labelledby="dif-h">
+    <span class="lab lt">The Radium difference</span>
+    <h2 class="h2" id="dif-h">PCs built in Melbourne</h2>
+    <ul>
+      <li><svg class="ic" style="color:var(--or)" aria-hidden="true"><use href="#i-shield"/></svg>3-year warranty</li>
+      <li><svg class="ic" style="color:var(--lav)" aria-hidden="true"><use href="#i-shop"/></svg>Yarraville workshop</li>
+      <li><svg class="ic" style="color:#8ED1FC" aria-hidden="true"><use href="#i-box"/></svg>Ready to ship, usually next business day</li>
+      <li><svg class="ic" style="color:#F8DC4E" aria-hidden="true"><use href="#i-card"/></svg>Afterpay or PayPal</li>
+    </ul>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="bn-h">
+    <div class="sec-h"><div><span class="lab">Popular add-ons</span><h2 class="h2" id="bn-h">Theme pack bundles</h2></div><div class="rt"><a class="link" href="deals.html">View all</a><span id="bn-arr"></span></div></div>
+    <div data-swipe="bn"><div class="swipe" id="bns"></div><div class="sbar"><i></i></div></div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="bl-h">
+    <div class="sec-h"><div><span class="lab">From the workshop</span><h2 class="h2" id="bl-h">Builds and guides</h2></div><a class="link" href="blog.html">View all</a></div>
+    <div data-swipe="blog"><div class="swipe" id="blog">
+      <a class="bc2" href="blog-build-story.html"><span class="still"><img src="img/sff-lit.webp" alt="" loading="lazy" style="object-position:48% 56%"></span><span class="bd"><span class="lab">Build video</span><h3>One build, start to finish, in 14 minutes</h3></span></a>
+      <a class="bc2" href="blog-theme-packs.html"><span class="still"><img src="https://radiumpcs.com.au/cdn/shop/files/theme-pack-roman.webp?width=700" alt="" loading="lazy"></span><span class="bd"><span class="lab">Theme packs</span><h3>Three theme packs, one PC</h3></span></a>
+      <a class="bc2" href="help-fps-144hz.html"><span class="still"><img src="https://radiumpcs.com.au/cdn/shop/files/DSC06993.jpg?width=700" alt="" loading="lazy"></span><span class="bd"><span class="lab">Guide</span><h3>How much fps do you need for a 144 Hz monitor?</h3></span></a>
+    </div><div class="sbar"><i></i></div></div>
+  </section>
+
+  <section class="sec wrap faq" aria-labelledby="faq-h">
+    <span class="lab lv">We're here to help</span>
+    <h2 class="h2" id="faq-h">Frequently asked questions</h2>
+    <div class="cols">
+      <div class="care"><h3><svg class="ic" aria-hidden="true"><use href="#i-shop"/></svg>Customer care</h3><p>Lifetime tech support from the Yarraville team.</p><a class="link" href="contact.html">Contact us</a></div>
+      <div>
+        <details class="qa"><summary><span class="n">01</span><h3>How long until my PC ships?</h3><span class="pl"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><p>Ready-to-ship PCs usually go out the next business day (12 pm Melbourne cut-off). Other prebuilt PCs usually ship in 5 to 8 business days, custom builds in 10 to 15.</p></details>
+        <details class="qa"><summary><span class="n">02</span><h3>What does the warranty cover?</h3><span class="pl"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><p>3 years, parts and labour, return-to-base, and Radium pays shipping both ways. You can extend it to 4 or 5 years on the product page.</p></details>
+        <details class="qa"><summary><span class="n">03</span><h3>Can I pick up my PC?</h3><span class="pl"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><p>Yes, from 207 Hyde St, Yarraville, Monday to Friday, 9:30 am to 5:30 pm. Order online first.</p></details>
+        <details class="qa"><summary><span class="n">04</span><h3>Can I pay in instalments?</h3><span class="pl"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><p>Yes, with Afterpay or PayPal at checkout.</p></details>
+        <a class="link" href="help.html">View all</a>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="ftr"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var D = RD.D, esc = RD.esc, C = D.cdn;
+
+  /* ---------- hero carousel: full-bleed photos, orange headline, two pills, dots ---------- */
+  var SL = [
+    { sale: 1, img: 'DSC07010.png', pos: '50% 46%', h: 'Free fan grills', s: '3-pack with every gaming PC', a: ['Shop gaming PCs', 'gaming-pcs.html'], b: ['See the grills', 'deals.html'] },
+    { img: 'DSC06993.jpg', pos: '62% 50%', h: 'Ready to ship', s: 'Usually out next business day', a: ['Shop ready to ship', 'gaming-pcs.html?ship=rts'], b: ['All gaming PCs', 'gaming-pcs.html'] },
+    { img: 'DSC06985.jpg', pos: '30% 46%', h: 'Built in Yarraville', s: '3-year warranty, parts and labour', a: ['Shop gaming PCs', 'gaming-pcs.html'], b: ['Build your own', 'custom-pc-builder-radium-pcs.html'] },
+    { img: 'proartshot3_2a4bd360-8361-40c6-b26f-40f586d2217a.png', pos: '50% 50%', h: 'Workstations', s: 'For CAD, AI and video', a: ['Shop workstations', 'workstations.html'], b: ['Get a quote', 'workstations.html#quote'] }
+  ];
+  var hero = RD.$('#hero'), hi = 0, ht, slides;
+  function heroRender() {
+    slides = SL.filter(function (s) { return !s.sale || RD.sale(); });
+    hero.innerHTML = slides.map(function (s, i) {
+      var hx = i === 0 ? 'h1' : 'h2';
+      return '<div class="hs' + (i === 0 ? ' on' : '') + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + slides.length + '"' + (i ? ' aria-hidden="true"' : '') + '>' +
+        '<img src="' + C + s.img + '?width=1800" srcset="' + C + s.img + '?width=800 800w, ' + C + s.img + '?width=1800 1800w" sizes="100vw" alt="" style="object-position:' + s.pos + '"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + '>' +
+        '<div class="tx"><' + hx + '>' + s.h + '</' + hx + '><p class="sub">' + s.s + '</p><div class="bt"><a class="btn" href="' + s.a[1] + '"' + (i ? ' tabindex="-1"' : '') + '>' + s.a[0] + '</a><a class="btn ghost" href="' + s.b[1] + '"' + (i ? ' tabindex="-1"' : '') + '>' + s.b[0] + '</a></div></div></div>';
+    }).join('') + '<div class="dots" role="group" aria-label="Choose a slide">' + slides.map(function (s, i) { return '<button type="button" data-dot="' + i + '" aria-label="Slide ' + (i + 1) + ': ' + s.h + '" aria-current="' + (i === 0) + '"><i></i></button>'; }).join('') + '</div>';
+    hi = 0;
+  }
+  function go(i) {
+    hi = (i + slides.length) % slides.length;
+    RD.$$('.hs', hero).forEach(function (s, j) { var on = j === hi; s.classList.toggle('on', on); s.setAttribute('aria-hidden', !on); RD.$$('a', s).forEach(function (a) { if (on) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1'); }); });
+    RD.$$('[data-dot]', hero).forEach(function (d, j) { d.setAttribute('aria-current', j === hi); });
+  }
+  var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function play() { clearInterval(ht); if (!still) ht = setInterval(function () { go(hi + 1); }, 6500); }
+  hero.addEventListener('click', function (e) { var d = e.target.closest('[data-dot]'); if (d) { go(+d.getAttribute('data-dot')); play(); } });
+  hero.addEventListener('mouseenter', function () { clearInterval(ht); });
+  hero.addEventListener('mouseleave', play);
+  hero.addEventListener('focusin', function () { clearInterval(ht); });
+  heroRender(); play();
+  document.addEventListener('rd:sale', function () { heroRender(); play(); });
+
+  /* ---------- featured bundle: theme packs on real Radium PCs, then the 8 fan-grill designs ---------- */
+  var ON = { sakura: 'kudan-elite', roman: 'apex-prime', egypt: 'omen-prime' };
+  var FB = D.themes.map(function (t) {
+    var p = RD.find(ON[t.id]);
+    return { id: t.id, k: 'theme', name: t.name, img: C + t.img + '?width=900', th: C + t.img + '?width=120', alt: t.alt, ed: p.name + ' edition', price: p.price + t.price, ds: p.name + ' with ' + t.name + ' grills on every fan, plus ' + t.charms + ' charms.', a: ['Shop PC bundle', RD.url(p) + '&theme=' + t.id + '#addons'], b: ['Shop the pack', 'gear.html#g-theme-' + t.id] };
+  }).concat(D.grills.designs.map(function (g) {
+    var c = g.only || 'black';
+    return { id: 'g-' + g.id, k: 'grill', name: g.name, img: D.grillImg(g, c, 900), th: D.grillImg(g, c, 120), alt: g.name + ' fan grill', ed: g.only ? 'Fan grill, white' : 'Fan grill, 3 colours', from: D.grills.packs[0].price, ds: '120 mm grills in 3, 6 or 9-packs. Pick a design on any gaming PC.', a: ['Add to a PC', 'pc.html?id=talos-prime#grills'], b: ['Shop grills', 'gear.html?cat=radium'] };
+  }));
+  function fbShow(id) {
+    var b = FB.filter(function (x) { return x.id === id; })[0];
+    var pr = b.k === 'theme' ? '<b>' + RD.fmt(b.price) + '</b><span class="ap">' + RD.ap(b.price) + '</span>'
+      : '<b>From ' + RD.fmt(b.from) + '</b><span class="ap" data-sale>Free 3-pack with a gaming PC</span>';
+    RD.$('#fb').innerHTML = '<div class="stage"><div class="art"><img src="' + b.img + '" alt="' + esc(b.alt) + '"></div>' +
+      '<div class="cd"><div class="ci"><p class="lab">Featured bundle</p><a class="nm" href="' + b.a[1] + '">' + esc(b.name) + '</a>' +
+      '<div class="r1"><p class="ed">' + esc(b.ed) + '</p><div class="pr">' + pr + '</div></div><p class="ds">' + esc(b.ds) + '</p></div>' +
+      '<div class="ft"><a href="' + b.a[1] + '">' + b.a[0] + '</a><a href="' + b.b[1] + '">' + b.b[0] + '</a></div></div></div>';
+    RD.$$('#strip button').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-fb') === id); });
+  }
+  RD.$('#strip').innerHTML = FB.map(function (b, i) { return '<button type="button" data-fb="' + b.id + '" aria-pressed="' + (i === 0) + '"><img src="' + b.th + '" alt="" loading="lazy">' + esc(b.name) + '</button>'; }).join('');
+  RD.$('#strip').addEventListener('click', function (e) { var b = e.target.closest('[data-fb]'); if (b) fbShow(b.getAttribute('data-fb')); });
+  fbShow('sakura');
+
+  /* ---------- families ---------- */
+  RD.$('#all-n').textContent = 'View all ' + RD.gaming.length + ' gaming PCs';
+  RD.$('#fams').innerHTML = RD.families.map(function (f) { return RD.famCard(f); }).join('');
+  RD.$('#fam-arr').outerHTML = RD.arrows('fams', 'family');
+
+  /* ---------- gear tiles (store photos; cut-outs float, white-backed shots sit on their own plate) ---------- */
+  var cnt = function (c) { return D.gear.filter(function (g) { return g.cat === c; }).length; };
+  var G = [['kb', 'Keyboards', 'VSKY-ATMOS-87-A_front_view_copy.png'], ['mouse', 'Mice', 'CLOUDS1PRO-DARK_4.png'], ['mon', 'Monitors', 'mpg_491cqp_qd-oled-01.png'], ['laptop', 'Laptops', '2000_SAoelGE_4PUFmnG.webp'],
+    ['headset', 'Headsets', 'mchose-official-white-gold-mchose-v9-turbo-magnetic-wireless-gaming-headset-1214637908.png', 1], ['radium', 'Radium-made', '6_Radium_Logo_black.png', 1]];
+  RD.$('#gcat').innerHTML = G.map(function (c) { return '<a class="gt2" href="gear.html?cat=' + c[0] + '"><span class="im"><img' + (c[3] ? ' class="lt"' : '') + ' src="' + C + c[2] + '?width=500" alt="" loading="lazy"></span><span class="bd"><h3>' + c[1] + '</h3><span class="lab">' + cnt(c[0]) + (c[0] === 'radium' ? ' items' : ' ' + c[1].toLowerCase()) + '</span></span><span class="go">View ' + c[1].toLowerCase() + '</span></a>'; }).join('');
+  RD.$('#gear-n').textContent = 'All ' + D.gear.length + ' gear';
+  RD.$('#gear-arr').outerHTML = RD.arrows('gear', 'gear');
+
+  /* ---------- add-on bundles ---------- */
+  var BN = D.themes.map(function (t) { return { name: t.name + ' theme pack', img: C + t.img + '?width=600', lab: 'Fan grills and charms', price: t.price, href: 'pc.html?id=talos-prime&theme=' + t.id + '#addons', go: 'Add to a PC' }; })
+    .concat([{ name: 'Radium fan grill 3-pack', img: D.grillImg(D.grills.designs[0], 'black', 600), lab: '120 mm, 8 designs', price: D.grills.packs[0].price, href: 'gear.html#g-grill-3', go: 'View grills' }]);
+  RD.$('#bns').innerHTML = BN.map(function (b) { return '<a class="bn" href="' + b.href + '"><span class="im"><img src="' + b.img + '" alt="" loading="lazy"></span><span class="bd"><h3>' + esc(b.name) + '</h3><span class="lab">' + b.lab + '</span><p class="pz">' + RD.fmt(b.price) + '</p><span class="ap">' + RD.ap(b.price) + '</span></span><span class="go">' + b.go + '</span></a>'; }).join('');
+  RD.$('#bn-arr').outerHTML = RD.arrows('bn', 'bundle');
+
+  RD.swipers(document);
+});
+</script>
+</body>
+</html>

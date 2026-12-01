@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>How much fps do you need for a 144 Hz monitor? | Radium design preview</title>
+<meta name="description" content="Design preview of a Radium PCs website. Not a store.">
+<link rel="icon" href="img/brand/ra-tile-black-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin+Condensed:wght@400;500;600;700&family=Lexend:wght@400;600;700;800&family=Oxanium:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?s1">
+<script>try{var m=location.search.match(/[?&]sale=([01])/);if(m)localStorage.setItem('rd-sale',m[1]);if(localStorage.getItem('rd-sale')!=='0')document.documentElement.classList.add('sale')}catch(e){document.documentElement.classList.add('sale')}</script>
+<script src="assets/data.js?s1" defer></script>
+<script src="assets/site.js?s1" defer></script>
+<style>
+.crumb{display:flex;align-items:center;min-height:44px;margin-top:12px}
+.art{max-width:calc(66ch + 2*var(--gut));margin:0 auto;padding:0 var(--gut)}
+.art .still{margin:28px 0}
+.art h2{font:500 24px/1.2 var(--f);letter-spacing:-.01em;margin:40px 0 12px}
+.art p{font-size:18px;line-height:1.55}
+.art p+p{margin-top:16px}
+.fpst{margin-top:20px;width:100%;border-collapse:collapse;font-size:17px}
+.fpst caption{text-align:left;font:500 20px/1.3 var(--f);padding-bottom:12px}
+.fpst th,.fpst td{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.fpst thead th{color:var(--ink2);font-weight:400;font-size:15px;border-bottom:1px solid var(--line)}
+.fpst a{text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.fpst .no{color:var(--ink2)}
+@media (max-width:699px){
+ .fpst,.fpst tbody,.fpst tr,.fpst th,.fpst td,.fpst caption{display:block}
+ .fpst thead{display:none}
+ .fpst tr{padding:14px 0;border-bottom:1px solid var(--rule)}
+ .fpst th,.fpst td{border:0;padding:2px 0}
+ .fpst td::before{content:attr(data-l) ": ";color:var(--ink2)}
+ .fpst th{font:500 19px/1.3 var(--f);padding-bottom:6px}
+}
+.rec{max-width:calc(66ch + 2*var(--gut));margin:48px auto 0;padding:0 var(--gut)}
+.rec .h3{margin-bottom:16px}
+.fpst tbody th{font-weight:500}
+.fpst td a{display:inline-flex;align-items:center;min-height:44px}
+</style>
+</head>
+<body data-nav="help">
+<div id="hdr"></div>
+<main id="main">
+ <article class="art">
+  <a class="link crumb" href="help.html">Help</a>
+  <h1 class="h1" style="margin-top:8px">How much fps do you need for a 144 Hz monitor?</h1>
+  <div class="still r169"><img src="img/gpu-stand.webp" alt="A white triple-fan graphics card standing on the workshop bench" style="object-position:70% 50%" fetchpriority="high"></div>
+
+  <h2>Refresh rate and frame rate are different</h2>
+  <p>Refresh rate belongs to the monitor. A 144 Hz screen redraws the picture 144 times a second. Frame rate belongs to the PC. It is how many frames the graphics card produces each second.</p>
+  <p>The monitor can only show up to 144 of those frames a second, however many the PC makes.</p>
+
+  <h2>What happens below 144 fps</h2>
+  <p>Nothing breaks. If your PC makes 100 fps, a 144 Hz screen still looks smooth, especially with adaptive sync (FreeSync or G-Sync). Adaptive sync makes the screen wait for each frame, so you avoid tearing and stutter.</p>
+  <p>You only see every frame at 144 fps, but 90 to 120 fps feels fluid in most games.</p>
+
+  <h2>What happens above 144 fps</h2>
+  <p>You can't see the extra frames, but you can feel them. In fast competitive games, a higher frame rate cuts input lag, so your clicks and movement reach the screen sooner. That is why esports players chase fps beyond their refresh rate.</p>
+  <p>In slower single-player games the extra is wasted. Cap the frame rate and keep the PC quieter.</p>
+
+  <h2>Resolution changes the answer</h2>
+  <p>1440p has about 78% more pixels than 1080p, so the graphics card works harder for every frame. A PC that reaches 144 fps at 1080p may land well below it at 1440p in the same game.</p>
+  <p>Pick the PC for the screen you will use. A 1440p, 144 Hz monitor needs a stronger graphics card than a 1080p one.</p>
+
+  <h2>A simple target</h2>
+  <p>For a 144 Hz monitor, aim for a steady 100 fps or more in the games you play. That keeps motion smooth and leaves headroom when a busy scene drags the number down.</p>
+  <p>If you play competitive shooters, aim for 144 fps or higher. If you mostly play big single-player games, 60 to 90 fps with high settings is a fine trade.</p>
+  <p>Look at the lowest fps you see, not just the average. Dips are what you notice while playing.</p>
+
+  <h2>Settings matter</h2>
+  <p>Lowering shadows, effects and view distance often adds a lot of fps for little loss in looks. Esports players usually run low settings on purpose. The estimates below are at High, so expect more with a few settings turned down.</p>
+
+  <h2>The cheapest PC to reach 144 fps</h2>
+  <p>Radium's fps figures are estimates, not measurements. For each game, this is the cheapest PC estimated to reach 144 fps, or the fastest one where none does at High settings.</p>
+  <div id="tbl"></div>
+ </article>
+ <section class="rec"><h2 class="h3">A good place to start</h2><div id="rec"></div><a class="link" href="quiz.html">Not sure? Try the PC finder</a></section>
+</main>
+<div id="ftr"></div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var G=RD.D.games, h='<table class="fpst"><caption>Estimated at High settings'+RD.S+'</caption><thead><tr><th>Game</th><th>1080p</th><th>1440p</th></tr></thead><tbody>';
+  function fastest(g,i){var b=null;RD.gaming.forEach(function(p){if(!b||p.fps[g][i]>b.fps[g][i]||(p.fps[g][i]===b.fps[g][i]&&p.price<b.price))b=p});return b}
+  function best(g,i){var b=null;RD.gaming.forEach(function(p){var f=p.fps[g][i];if(f>=144&&(!b||p.price<b.price||(p.price===b.price&&f>b.fps[g][i])))b=p});return b}
+  G.forEach(function(g){
+    h+='<tr><th scope="row">'+RD.esc(g.name)+'</th>';
+    [0,1].forEach(function(i){
+      var p=best(g.k,i),top=!p,l=i?'1440p':'1080p';if(top)p=fastest(g.k,i);
+      h+='<td data-l="'+l+'">'+(top?'Fastest: ':'')+'<a href="'+RD.url(p)+'">'+RD.esc(p.name)+'</a><br>'+p.fps[g.k][i]+' fps estimated, '+RD.fmt(p.price)+'</td>';
+    });
+    h+='</tr>';
+  });
+  RD.$('#tbl').innerHTML=h+'</tbody></table>';
+  RD.$('#rec').innerHTML='<div class="grid" style="grid-template-columns:1fr">'+RD.tile(RD.find('talos-elite'),{res:1440,game:'cs2'})+'</div>';
+});
+</script>
+</body>
+</html>

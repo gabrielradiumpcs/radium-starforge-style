@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Workstations | Radium design preview</title>
+<meta name="description" content="Design preview of a Radium PCs website. Not a store.">
+<link rel="icon" href="img/brand/ra-tile-black-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin+Condensed:wght@400;500;600;700&family=Lexend:wght@400;600;700;800&family=Oxanium:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?s1">
+<script>try{var m=location.search.match(/[?&]sale=([01])/);if(m)localStorage.setItem('rd-sale',m[1]);if(localStorage.getItem('rd-sale')!=='0')document.documentElement.classList.add('sale')}catch(e){document.documentElement.classList.add('sale')}</script>
+<script src="assets/data.js?s1" defer></script>
+<script src="assets/site.js?s1" defer></script>
+<style>
+.top{padding-top:20px;display:grid;gap:20px}
+.top .still{aspect-ratio:4/3}
+.top .chips{gap:8px;margin-top:20px}
+.top .chip{height:48px;padding:0 18px;font-size:16px}
+.use h2{margin-bottom:6px}
+.use .made{color:var(--ink2);margin-bottom:24px}
+.cell .ql{margin-top:2px}
+.qwrap{display:grid;gap:56px}
+.proof{margin-bottom:40px}
+.proof li{font-size:18px}
+.live{margin-top:8px;font-weight:500;min-height:24px}
+.row2{display:grid;gap:0}
+.fb{margin-top:24px}
+.fb .btn{width:100%}
+.done h2{margin-bottom:20px}
+.done .btn{margin-top:28px}
+.done p.note2{margin-top:20px;color:var(--ink2)}
+.done dl.spec{grid-template-columns:130px 1fr}
+@media (min-width:700px){
+  .row2{grid-template-columns:1fr 1fr;gap:0 16px}
+  .row2 .field+.field{margin-top:0}
+  .row2{row-gap:16px}
+  .fb .btn{width:260px}
+}
+@media (min-width:1024px){
+  .top{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:64px;align-items:center;padding-top:48px}
+  .top .still{order:2}
+  .top .chips{margin-top:32px}
+  .qwrap{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:96px;align-items:start}
+  .proof{margin-bottom:0}
+}
+</style>
+</head>
+<body data-nav="ws">
+<div id="hdr"></div>
+<main id="main">
+  <section class="top wrap" aria-labelledby="h">
+    <div>
+      <h1 class="h1" id="h">Workstations</h1>
+      <div class="chips" role="group" aria-label="Jump to a use">
+        <a class="chip" href="#cad">CAD and engineering</a>
+        <a class="chip" href="#ai">AI and data</a>
+        <a class="chip" href="#video">Video and 3D</a>
+      </div>
+    </div>
+    <div class="still" id="topstill"></div>
+  </section>
+
+  <div id="uses"></div>
+
+  <section class="sec wrap" id="quote" aria-labelledby="qh">
+    <div class="qwrap">
+      <div>
+        <h2 class="h2" id="qh" style="margin-bottom:24px">Quote 3 or more</h2>
+        <ul class="list ticks proof">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>3-year warranty, parts and labour, extendable to 5 years</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Lifetime tech support</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Built at 207 Hyde St, Yarraville</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Usually ships in 5 to 8 business days</li>
+        </ul>
+      </div>
+      <div id="formbox">
+        <form id="qf" novalidate>
+          <div class="field">
+            <label for="build">Build</label>
+            <select class="inp" id="build" name="build"></select>
+            <p class="live" id="live" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="qty">Quantity</label>
+            <input class="inp" id="qty" name="qty" type="number" min="3" step="1" value="3" inputmode="numeric" aria-describedby="e-qty">
+            <p class="err" id="e-qty" hidden></p>
+          </div>
+          <div class="row2" style="margin-top:16px">
+            <div class="field">
+              <label for="name">Name</label>
+              <input class="inp" id="name" name="name" type="text" autocomplete="name" aria-describedby="e-name">
+              <p class="err" id="e-name" hidden></p>
+            </div>
+            <div class="field">
+              <label for="company">Company</label>
+              <input class="inp" id="company" name="company" type="text" autocomplete="organization" aria-describedby="e-company">
+              <p class="err" id="e-company" hidden></p>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input class="inp" id="email" name="email" type="email" autocomplete="email" aria-describedby="e-email">
+              <p class="err" id="e-email" hidden></p>
+            </div>
+            <div class="field">
+              <label for="phone">Phone (optional)</label>
+              <input class="inp" id="phone" name="phone" type="tel" autocomplete="tel">
+            </div>
+          </div>
+          <div class="field" style="margin-top:16px">
+            <label for="notes">Notes (optional)</label>
+            <textarea class="inp" id="notes" name="notes"></textarea>
+          </div>
+          <div class="fb"><button class="btn" type="submit">Request quote</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="ftr"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var W = RD.workstations, U = RD.D.uses;
+  RD.$('#topstill').innerHTML = RD.img(RD.D.stills.wood, { eager: true });
+
+  // use sections
+  RD.$('#uses').innerHTML = ['cad', 'ai', 'video'].map(function (k) {
+    var items = W.filter(function (p) { return p.use === k; });
+    return '<section class="sec wrap use" id="' + k + '" aria-labelledby="h-' + k + '"><h2 class="h2" id="h-' + k + '">' + RD.esc(U[k].name) + '</h2>' +
+      '<p class="made">Made for ' + RD.esc(U[k].apps) + '</p><div class="grid">' +
+      items.map(function (p) {
+        return '<div class="cell">' + RD.tile(p) + '<a class="link ql" href="workstations.html?build=' + p.id + '&qty=3#quote" data-q="' + p.id + '">Quote 3 or more</a></div>';
+      }).join('') + '</div></section>';
+  }).join('');
+
+  // form
+  var f = RD.$('#qf'), sel = RD.$('#build'), qty = RD.$('#qty'), live = RD.$('#live');
+  sel.innerHTML = '<option value="">Not sure yet</option>' + W.map(function (p) { return '<option value="' + p.id + '">' + RD.esc(p.name) + ', ' + RD.fmt(p.price) + '</option>'; }).join('');
+  function n() { var v = parseInt(qty.value, 10); return isNaN(v) ? 0 : v; }
+  function updateLive() {
+    var p = RD.find(sel.value);
+    live.innerHTML = p && n() >= 1 ? RD.esc(n() + ' × ' + p.name + ', ' + RD.fmt(n() * p.price)) + RD.S : '';
+  }
+  function setErr(id, msg) {
+    var e = RD.$('#e-' + id), i = RD.$('#' + id);
+    if (!e) return !msg;
+    e.hidden = !msg; e.textContent = msg || '';
+    if (msg) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid');
+    return !msg;
+  }
+  var checks = {
+    qty: function (v) { var x = parseInt(v, 10); return isNaN(x) || String(x) !== String(v).trim() ? 'Enter a whole number, 3 or more.' : x < 3 ? 'The minimum is 3.' : ''; },
+    name: function (v) { return v.trim() ? '' : 'Enter your name.'; },
+    company: function (v) { return v.trim() ? '' : 'Enter your company.'; },
+    email: function (v) { return !v.trim() ? 'Enter your email.' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Enter an email like name@company.com.au.'; }
+  };
+  Object.keys(checks).forEach(function (k) {
+    var el = RD.$('#' + k);
+    el.addEventListener('blur', function () { setErr(k, checks[k](el.value)); });
+    el.addEventListener('input', function () { if (el.getAttribute('aria-invalid')) setErr(k, checks[k](el.value)); });
+  });
+  sel.addEventListener('change', updateLive);
+  qty.addEventListener('input', updateLive);
+
+  function prefill(id, q) {
+    if (id && RD.find(id)) sel.value = id;
+    var x = parseInt(q, 10); qty.value = x >= 3 ? x : 3;
+    setErr('qty', ''); updateLive();
+  }
+  prefill(RD.param('build'), RD.param('qty'));
+
+  RD.$$('[data-q]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      prefill(a.getAttribute('data-q'), 3);
+      history.replaceState(null, '', 'workstations.html?build=' + a.getAttribute('data-q') + '&qty=3#quote');
+      RD.$('#quote').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(function () { sel.focus({ preventScroll: true }); }, 400);
+    });
+  });
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var bad = null;
+    Object.keys(checks).forEach(function (k) { var m = checks[k](RD.$('#' + k).value); if (!setErr(k, m) && !bad) bad = k; });
+    if (bad) { RD.$('#' + bad).focus(); return; }
+    var p = RD.find(sel.value), q = n(), rows = [];
+    rows.push(['Build', p ? q + ' × ' + p.name + ', ' + RD.fmt(q * p.price) : q + ' PCs, build not chosen yet']);
+    rows.push(['Name', RD.$('#name').value.trim()], ['Company', RD.$('#company').value.trim()], ['Email', RD.$('#email').value.trim()]);
+    if (RD.$('#phone').value.trim()) rows.push(['Phone', RD.$('#phone').value.trim()]);
+    if (RD.$('#notes').value.trim()) rows.push(['Notes', RD.$('#notes').value.trim()]);
+    RD.$('#formbox').innerHTML = '<div class="done" role="status"><h3 class="h2" tabindex="-1" id="ok">Quote request ready</h3>' +
+      '<dl class="spec">' + rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + RD.esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
+      '<p class="note2">This is a demo, so nothing was sent.</p>' +
+      '<a class="btn ghost" href="workstations.html">Back to workstations</a></div>';
+    RD.$('#ok').focus();
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Custom PC builder | Radium design preview</title>
+<meta name="description" content="Design preview of a Radium PCs website. Not a store.">
+<link rel="icon" href="img/brand/ra-tile-black-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin+Condensed:wght@400;500;600;700&family=Lexend:wght@400;600;700;800&family=Oxanium:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?s1">
+<script>try{var m=location.search.match(/[?&]sale=([01])/);if(m)localStorage.setItem('rd-sale',m[1]);if(localStorage.getItem('rd-sale')!=='0')document.documentElement.classList.add('sale')}catch(e){document.documentElement.classList.add('sale')}</script>
+<script src="assets/data.js?s1" defer></script>
+<script src="assets/site.js?s1" defer></script>
+<script src="assets/builder-data.js?s1" defer></script>
+<script src="assets/builder.js?s1" defer></script>
+<style>
+/* builder landing: start from what you play, or from a starting build whose card matches the builder's real defaults */
+.top{padding-top:24px}
+.top p{color:var(--ink2);font-size:17px;margin-top:8px}
+.goal{margin-top:28px;padding:20px;border-radius:10px;background:var(--card);box-shadow:inset 0 0 0 1px var(--rule)}
+.goal h2{font:500 22px/1.2 var(--f);letter-spacing:-.01em}
+.goal form{display:grid;gap:14px;margin-top:16px}
+.goal .btn{width:100%}
+.res{margin-top:20px;display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center}
+.res .im{aspect-ratio:1/1;border-radius:6px;overflow:hidden;background:var(--well)}
+.res .im img{width:100%;height:100%;object-fit:cover}
+.res b{display:block;font:500 19px/1.25 var(--f)}
+.res p{font-size:15px;color:var(--ink2);margin-top:2px}
+.res .pr{font:500 20px/1.2 var(--f);color:var(--ink);margin-top:6px}
+.res .btn{grid-column:1/-1;margin-top:4px}
+.note{font-size:15px;color:var(--ink2);grid-column:1/-1}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}
+.card{display:flex;flex-direction:column}
+.card .im{display:block;aspect-ratio:1/1;border-radius:6px;overflow:hidden;background:var(--well)}
+.card .im img{width:100%;height:100%;object-fit:cover}
+.card h3{font:500 18px/1.2 var(--f);margin-top:12px}
+.card .sp{font-size:14px;color:var(--ink2);margin-top:4px}
+.card .tier{font-size:14px;margin-top:6px}
+.card .pr{font:500 18px/1.2 var(--f);margin-top:6px}
+.card .btn{height:44px;font-size:16px;margin-top:10px}
+.how{display:grid;gap:14px}
+.how li{display:flex;align-items:center;gap:12px;font-size:17px}
+.how svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.alt{margin-top:24px}
+@media (min-width:700px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1024px){
+  .top{padding-top:40px;display:grid;grid-template-columns:minmax(0,1fr) 480px;gap:64px;align-items:start}
+  .goal{margin-top:0;padding:28px}
+  .cards{gap:44px 24px}
+  .card h3{font-size:20px}
+  .how{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body data-nav="build">
+<div id="hdr"></div>
+<main id="main" class="wrap">
+  <div class="top">
+    <div>
+      <h1 class="h1">Build your own gaming PC</h1>
+      <p>Every part is checked as you go. Usually ships in 10 to 15 business days.</p>
+      <ul class="how" style="margin-top:28px" aria-label="How the builder works">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Parts that fit, nothing else</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>One running total, with the ship date</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>3-year warranty, parts and labour</li>
+      </ul>
+    </div>
+    <section class="goal" aria-labelledby="goal-h">
+      <h2 id="goal-h">Start from what you play</h2>
+      <form id="gf">
+        <div class="field"><label for="g-game">Game</label><select class="inp" id="g-game"><option value="fn">Fortnite</option><option value="cs2">CS2</option><option value="mr">Marvel Rivals</option><option value="bf6">Battlefield 6</option><option value="all">A bit of everything</option></select></div>
+        <div class="field"><label for="g-res">Screen</label><select class="inp" id="g-res"><option value="1080">1080p</option><option value="1440" selected>1440p</option><option value="2160">4K</option></select></div>
+        <div class="field"><label for="g-bud">Budget</label><select class="inp" id="g-bud"><option value="2000">Under $2,000</option><option value="3000" selected>Up to $3,000</option><option value="99999">$3,000 and up</option></select></div>
+        <button class="btn" type="submit">Show my build</button>
+      </form>
+      <div id="gres" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <section class="sec" aria-labelledby="sb-h">
+    <div class="sec-h"><h2 class="h2" id="sb-h">Or pick a starting build</h2></div>
+    <div class="cards" id="cards"></div>
+    <p class="alt muted">Prefer a ready-made PC? <a class="link" href="gaming-pcs.html" style="font-size:16px">Gaming PCs</a></p>
+  </section>
+</main>
+<div id="ftr"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var X = RBX, esc = RD.esc, games = { fn: 'Fortnite', cs2: 'CS2', mr: 'Marvel Rivals', bf6: 'Battlefield 6' };
+  /* starting builds: specs and price come from the builder's own defaults (one source) */
+  RD.$('#cards').innerHTML = X.bases.map(function (b) {
+    var s = X.defaults(b), g = X.gpuInfo(s.gpu);
+    return '<div class="card"><a class="im" href="custom-pc.html?base=' + b.h + '" tabindex="-1"><img src="' + X.photo(b, 500) + '" alt="' + esc(b.n) + ' case" loading="lazy"></a>' +
+      '<h3>' + esc(b.n) + '</h3><p class="sp">' + esc(X.short('gpu', s.gpu) + ', ' + X.short('cpu', s.cpu)) + '</p><p class="tier">Built for ' + X.tierName[g.tier] + '</p>' +
+      '<p class="pr">' + X.money(X.total(b, s)) + '</p><a class="btn ghost" href="custom-pc.html?base=' + b.h + '">Customise</a></div>';
+  }).join('');
+
+  /* goal-first: the cheapest build whose graphics card suits the screen, within budget */
+  RD.$('#gf').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var game = RD.$('#g-game').value, res = +RD.$('#g-res').value, bud = +RD.$('#g-bud').value * 100;
+    var cands = [];
+    X.bases.forEach(function (b) {
+      X.step(b, 'gpu').opts.forEach(function (o) {
+        var g = X.gpuInfo(o[0]); if (g.tier !== res) return;
+        var s = X.defaults(b); s.gpu = o[0];
+        var f = null;
+        if (g.fps) f = game === 'all' ? Math.min.apply(null, Object.keys(games).map(function (k) { return g.fps[k][RD.resIdx[res]]; })) : g.fps[game][RD.resIdx[res]];
+        cands.push({ b: b, s: s, gpu: o[0], total: X.total(b, s), fps: f });
+      });
+    });
+    var lo = bud === 200000 ? 0 : bud === 300000 ? 0 : 300000;
+    var fit = cands.filter(function (c) { return c.total <= bud && c.total >= lo; }).sort(function (a, b) { return a.total - b.total; });
+    var pick = fit[0], close = false;
+    if (!pick) { pick = cands.sort(function (a, b) { return a.total - b.total; })[0]; close = true; }
+    var fpsLine = pick.fps ? pick.fps + ' fps in ' + (game === 'all' ? 'the heaviest of four games' : games[game]) + ' at ' + X.tierName[res] + ', estimated' : 'Built for ' + X.tierName[res];
+    RD.$('#gres').innerHTML = '<div class="res">' + (close ? '<p class="note">Closest to your budget</p>' : '') +
+      '<span class="im"><img src="' + X.photo(pick.b, 300) + '" alt=""></span><div><b>' + esc(pick.b.n + ' with ' + X.short('gpu', pick.gpu)) + '</b><p>' + esc(fpsLine) + '</p><p class="pr">' + X.money(pick.total) + '</p></div>' +
+      '<a class="btn" href="custom-pc.html?base=' + pick.b.h + '&b=gpu.' + pick.gpu + '">Customise this build</a></div>';
+  });
+});
+</script>
+</body>
+</html>

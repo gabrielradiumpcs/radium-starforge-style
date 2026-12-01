@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Help | Radium design preview</title>
+<meta name="description" content="Design preview of a Radium PCs website. Not a store.">
+<link rel="icon" href="img/brand/ra-tile-black-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin+Condensed:wght@400;500;600;700&family=Lexend:wght@400;600;700;800&family=Oxanium:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?s1">
+<script>try{var m=location.search.match(/[?&]sale=([01])/);if(m)localStorage.setItem('rd-sale',m[1]);if(localStorage.getItem('rd-sale')!=='0')document.documentElement.classList.add('sale')}catch(e){document.documentElement.classList.add('sale')}</script>
+<script src="assets/data.js?s1" defer></script>
+<script src="assets/site.js?s1" defer></script>
+<style>
+.hh{padding-top:28px}
+.hs{margin-top:20px;position:relative}
+.hs .inp{height:56px;padding-left:48px;font-size:17px}
+.hs svg{position:absolute;left:14px;top:17px}
+.feat{display:grid;gap:16px;margin-top:40px}
+.feat .h3{font-size:22px}
+.feat a:hover .h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.topic{margin-top:56px}
+.topic h2{margin-bottom:12px}
+details{border-bottom:1px solid var(--rule)}
+details:first-of-type{border-top:1px solid var(--rule)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:10px 0;font:500 18px/1.3 var(--f);cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:300 28px/1 var(--f);flex:none;width:44px;text-align:center}
+details[open] summary::after{content:"\2212"}
+details .a{padding:0 0 20px;max-width:66ch;font-size:17px;line-height:1.55}
+.a a{text-decoration:underline;text-underline-offset:3px}
+.contact .in{display:grid;gap:4px}
+.contact a.big{font:500 24px/1.2 var(--f);min-height:44px;display:flex;align-items:center}
+.contact .btn{margin-top:12px}
+.none{margin-top:32px;font-size:18px}
+[hidden]{display:none!important}
+@media (min-width:1024px){
+ .hh{padding-top:56px}
+ .hs{max-width:560px}
+ .feat{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:center;margin-top:56px}
+ .feat .h3{font-size:32px;line-height:1.15}
+ .topic{display:grid;grid-template-columns:280px minmax(0,1fr);gap:0 64px;align-items:start}
+ .topic h2{grid-row:1/99}
+ .contact .in{grid-template-columns:repeat(3,auto);justify-content:space-between;align-items:center}
+ .contact .btn{margin:0;width:200px}
+}
+</style>
+</head>
+<body data-nav="help">
+<div id="hdr"></div>
+<main id="main" class="wrap">
+  <div class="hh">
+    <h1 class="h1">Help</h1>
+    <form class="hs" role="search" onsubmit="return false">
+      <label class="sr" for="hq">Search help</label>
+      <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+      <input class="inp" id="hq" type="search" placeholder="Search help" autocomplete="off">
+    </form>
+  </div>
+
+  <section class="feat" data-item data-text="how much fps do you need for a 144 hz monitor guide refresh rate">
+    <a class="still r169" href="help-fps-144hz.html" aria-label="Read the guide"><img src="img/gpu-stand.webp" alt="A white triple-fan graphics card standing on the workshop bench" style="object-position:70% 50%" fetchpriority="high"></a>
+    <a href="help-fps-144hz.html"><h2 class="h3">How much fps do you need for a 144 Hz monitor?</h2><span class="link">Read the guide</span></a>
+  </section>
+
+  <div id="topics">
+  <section class="topic" id="shipping" data-topic>
+    <h2 class="h2">Shipping and dispatch</h2>
+    <details data-item><summary>How long until my PC ships?</summary><div class="a"><p>Ready-to-ship PCs go out the next business day if you order before 12 pm Melbourne time. Prebuilt and workstation PCs usually take 5 to 8 business days. Custom PCs usually take 10 to 15. Accessories usually take 1 to 3 and monitors 3 to 5.</p></div></details>
+    <details data-item><summary>Is shipping free?</summary><div class="a"><p>Standard shipping is free on PCs over $1,000.</p></div></details>
+    <details data-item><summary>Can I pick up instead?</summary><div class="a"><p>Yes. Choose pick-up from Yarraville at checkout.</p></div></details>
+  </section>
+  <section class="topic" id="warranty" data-topic>
+    <h2 class="h2">Warranty and support</h2>
+    <details data-item><summary>What warranty do I get?</summary><div class="a"><p>3 years, parts and labour, return-to-base. Radium pays shipping both ways.</p></div></details>
+    <details data-item><summary>Can I extend it?</summary><div class="a"><p>Yes, to 4 years for $149 or 5 years for $249.</p></div></details>
+    <details data-item><summary>Is there tech support after I buy?</summary><div class="a"><p>Yes, lifetime tech support. Call 1300 935 884 or email sales@radiumpcs.com.au.</p></div></details>
+  </section>
+  <section class="topic" id="payment" data-topic>
+    <h2 class="h2">Payment</h2>
+    <details data-item><summary>Do prices include GST?</summary><div class="a"><p>Yes, every price includes GST.</p></div></details>
+    <details data-item><summary>How can I pay?</summary><div class="a"><p>Afterpay and PayPal are available.</p></div></details>
+  </section>
+  <section class="topic" id="visit" data-topic>
+    <h2 class="h2">Pick-up and visits</h2>
+    <details data-item><summary>Where are you?</summary><div class="a"><p>207 Hyde St, Yarraville VIC 3013. Every PC is built there.</p></div></details>
+    <details data-item><summary>When can I come in?</summary><div class="a"><p>Monday to Friday, 9:30 am to 5:30 pm. Order online first, then collect.</p></div></details>
+  </section>
+  <section class="topic" id="choosing" data-topic>
+    <h2 class="h2">Choosing a PC</h2>
+    <details data-item><summary>Which PC suits my screen and games?</summary><div class="a"><p>Answer a few questions in the <a href="quiz.html">PC finder</a>, or read the <a href="help-fps-144hz.html">144 Hz fps guide</a>.</p></div></details>
+    <details data-item><summary>How much fps will I get?</summary><div class="a"><p>Every PC page shows estimated fps at High settings. The <a href="help-fps-144hz.html">fps guide</a> explains how to read them.</p></div></details>
+  </section>
+  </div>
+  <p class="none muted" id="none" hidden>Nothing matches. <a class="link" href="contact.html">Ask us</a></p>
+
+  <section class="contact band" style="margin:72px calc(-1*var(--gut)) 0;padding:32px var(--gut)" aria-label="Contact">
+    <div class="in">
+      <a class="big" href="tel:1300935884">1300 935 884</a>
+      <a class="big" href="mailto:sales@radiumpcs.com.au">sales@radiumpcs.com.au</a>
+      <a class="btn inline" href="contact.html">Contact us</a>
+    </div>
+  </section>
+</main>
+<div id="ftr"></div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var q=RD.$('#hq'),items=RD.$$('[data-item]'),topics=RD.$$('[data-topic]'),none=RD.$('#none');
+  items.forEach(function(el){el._t=(el.getAttribute('data-text')||el.textContent).toLowerCase()});
+  function run(){
+    var v=q.value.trim().toLowerCase(),words=v.split(/\s+/).filter(Boolean),n=0;
+    items.forEach(function(el){
+      var ok=words.every(function(w){return el._t.indexOf(w)>-1});
+      el.hidden=!ok;
+      if(ok)n++;
+      if(el.tagName==='DETAILS')el.open=ok&&v!=='';
+    });
+    topics.forEach(function(t){t.hidden=!RD.$$('[data-item]:not([hidden])',t).length});
+    none.hidden=n>0;
+  }
+  q.addEventListener('input',run);
+});
+</script>
+</body>
+</html>

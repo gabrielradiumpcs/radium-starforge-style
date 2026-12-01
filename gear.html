@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Gear | Radium design preview</title>
+<meta name="description" content="Design preview of a Radium PCs website. Not a store.">
+<link rel="icon" href="img/brand/ra-tile-black-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin+Condensed:wght@400;500;600;700&family=Lexend:wght@400;600;700;800&family=Oxanium:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?s1">
+<script>try{var m=location.search.match(/[?&]sale=([01])/);if(m)localStorage.setItem('rd-sale',m[1]);if(localStorage.getItem('rd-sale')!=='0')document.documentElement.classList.add('sale')}catch(e){document.documentElement.classList.add('sale')}</script>
+<script src="assets/data.js?s1" defer></script>
+<script src="assets/site.js?s1" defer></script>
+<style>
+/* gear, after starforgesystems.com/collections/cases: plum band with the title, a chip bar, a four-up grid of cards */
+.ctop{position:relative;isolation:isolate;padding-top:28px}
+.ctop::before{content:'';position:absolute;left:calc(50% - 50vw);width:100vw;top:0;height:260px;background:linear-gradient(180deg,var(--line) 0%,var(--line) 55%,var(--bg) 100%);z-index:-1}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.top p{font:400 15px/1 var(--fl);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.bar2{display:flex;gap:8px;overflow-x:auto;margin:18px calc(-1 * var(--gut)) 0;padding:10px var(--gut);scrollbar-width:none;background:rgba(15,9,20,.65);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bar2::-webkit-scrollbar{display:none}
+.bar2 .chip{flex:none;gap:10px;padding:0 14px 0 4px;height:48px}
+.bar2 .chip.all{padding:0 16px}
+.bar2 .chip img{width:38px;height:38px;border-radius:6px;object-fit:contain;background:#fff}
+.tools{display:flex;justify-content:flex-end;margin-top:16px}
+.tools select.inp{width:auto;min-width:210px;height:44px;font-size:16px}
+.gg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.gt{display:flex;flex-direction:column;scroll-margin-top:120px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 10px 14px;transition:border-color .15s}
+.gt:hover{border-color:var(--line2)}
+.gt.hl{border-color:var(--or)}
+.gt .im{display:block;aspect-ratio:1/1;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 18px 44px -16px var(--glow)}
+.gt .im img{width:100%;height:100%;object-fit:contain}
+.gt .im.cover img{object-fit:cover}
+.gt .br{margin:14px 4px 0;font-size:14px}
+.gt h3{font:600 16px/1.3 var(--fd);letter-spacing:.02em;margin:4px 4px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.gt .pr{font:700 18px/1.2 var(--fd);margin:10px 4px 0}
+.gt .ap{display:block;margin:2px 4px 0;font-size:15px}
+.gt .row{display:flex;gap:6px;margin-top:auto;padding-top:12px}
+.gt .row select{flex:none;width:74px;height:44px;padding:0 24px 0 12px;background-position:right 8px center;font-size:15px}
+.gt .add,.gt .lnk{flex:1;height:44px;font-size:15px;padding:0 10px;width:100%}
+.gt .lnk{margin-top:auto}
+.gt .pr+.ap+.lnk{margin-top:12px}
+.none{padding:48px 0;display:grid;gap:20px;justify-items:start}
+@media (min-width:700px){.gg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1024px){
+  .ctop{padding-top:44px}
+  .bar2{margin:22px 0 0;padding:10px 16px;border:1px solid var(--line);border-radius:12px;width:fit-content;max-width:100%;flex-wrap:wrap}
+  .tools{margin-top:18px}
+  .gg{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:20px}
+  .gt{padding:12px 12px 16px}
+  .gt h3{font-size:17px}
+}
+</style>
+</head>
+<body data-nav="gear">
+<script>(function(){var c=(location.search.match(/[?&]cat=([a-z]+)/)||[])[1];if(c)document.body.setAttribute("data-nav","gear-"+c);})();</script>
+<div id="hdr"></div>
+<main id="main" class="wrap"><div class="ctop">
+  <div class="top"><h1 class="h1" id="gh">Gear</h1><p id="count" aria-live="polite"></p></div>
+  <div class="bar2" role="group" aria-label="Category" id="cats"></div>
+  <div class="tools"><label class="sr" for="sort">Sort</label><select class="inp" id="sort"><option value="feat">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></div>
+  <div id="res"></div>
+</div></main>
+<div id="ftr"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var D = RD.D, st = { cat: RD.param('cat') || '', sort: RD.param('sort') || 'feat' };
+  if (!D.gearCats.some(function (c) { return c[0] === st.cat; })) st.cat = '';
+  /* one real store photo per category chip */
+  var CI = { laptop: '2000_SAoelGE_4PUFmnG.webp', mon: '1024_faSx9FG.png', kb: 'NuPhyWH80NovaWhiteTopf5f5f5.jpg', mouse: 'Keychron-G6-HE-UltraLight-Wireless-Mouse-Black-new.jpg', headset: 'mchose-official-white-gold-mchose-v9-turbo-magnetic-wireless-gaming-headset-1214637908.png', audio: 'PD200XS_XLR_USB_Microphone_white.png', pad: '1_36ece5c2-45a8-4aea-9207-dcfdb18edb71.jpg', radium: '6_Radium_Logo_black.png' };
+  function tile(g) {
+    var im = '<span class="im' + (g.pack ? ' cover' : '') + '"><img src="' + RD.gearImg(g, 480) + '" alt="' + RD.esc(g.name) + '" loading="lazy"></span>';
+    var act = g.pack ? '<a class="btn sq lnk" href="pc.html?id=talos-prime&amp;theme=' + g.id.replace('theme-', '') + '#addons">Add to a PC</a>'
+      : '<div class="row">' + (g.sizes ? '<label class="sr" for="sz-' + g.id + '">Size</label><select class="inp" id="sz-' + g.id + '">' + g.sizes.map(function (z) { return '<option' + (z === 'M' ? ' selected' : '') + '>' + z + '</option>'; }).join('') + '</select>' : '') +
+        '<button class="btn ghost add" type="button" data-add="' + g.id + '">Add to cart</button></div>';
+    return '<div class="gt" id="g-' + g.id + '">' + im + '<p class="br lab">' + RD.esc(g.brand) + '</p><h3>' + RD.esc(g.name) + '</h3><p class="pr">' + RD.fmt(g.price) + '</p><span class="ap">' + RD.ap(g.price) + '</span>' + act + '</div>';
+  }
+  function render() {
+    RD.$('#cats').innerHTML = [['', 'All']].concat(D.gearCats).map(function (c) {
+      return '<button class="chip' + (c[0] ? '' : ' all') + '" type="button" data-cat="' + c[0] + '" aria-pressed="' + (st.cat === c[0]) + '">' + (c[0] ? '<img src="' + D.cdn + CI[c[0]] + '?width=120" alt="" loading="lazy">' : '') + c[1] + '</button>';
+    }).join('');
+    var l = D.gear.filter(function (g) { return !st.cat || g.cat === st.cat; });
+    if (st.sort !== 'feat') l = l.slice().sort(function (a, b) { return st.sort === 'low' ? a.price - b.price : b.price - a.price; });
+    RD.$('#count').textContent = l.length + ' products';
+    var cn = (D.gearCats.filter(function (c) { return c[0] === st.cat; })[0] || [0, 'Gear'])[1];
+    RD.$('#gh').textContent = cn; document.title = cn + ' | Radium design preview';
+    document.body.setAttribute('data-nav', st.cat ? 'gear-' + st.cat : 'gear');
+    RD.$$('.cats2 a, .menu nav a').forEach(function (a) { var on = a.getAttribute('href') === 'gear.html?cat=' + st.cat; if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    RD.$('#res').innerHTML = '<div class="gg">' + l.map(tile).join('') + '</div>';
+    RD.$('#sort').value = st.sort;
+    var u = new URLSearchParams(); if (st.cat) u.set('cat', st.cat); if (st.sort !== 'feat') u.set('sort', st.sort);
+    history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : '') + location.hash);
+  }
+  RD.$('#main').addEventListener('click', function (e) {
+    var c = e.target.closest('[data-cat]');
+    if (c) { st.cat = c.getAttribute('data-cat'); render(); RD.$('[data-cat="' + st.cat + '"]').focus(); return; }
+    var a = e.target.closest('[data-add]');
+    if (a) { var id = a.getAttribute('data-add'), sz = RD.$('#sz-' + id); RD.cart.addGear(id, sz ? sz.value : ''); RD.openCart(); }
+  });
+  RD.$('#sort').addEventListener('change', function (e) { st.sort = e.target.value; render(); });
+  render();
+  /* on phones, scroll the chosen category chip into view */
+  var bar = RD.$('#cats'), on = RD.$('[aria-pressed="true"]', bar);
+  if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = on.offsetLeft - bar.offsetLeft - 16;
+  if (location.hash.indexOf('#g-') === 0) {
+    var t = document.getElementById(location.hash.slice(1));
+    if (!t) { st.cat = ''; render(); t = document.getElementById(location.hash.slice(1)); }
+    if (t) { t.scrollIntoView(); t.classList.add('hl'); setTimeout(function () { t.classList.remove('hl'); }, 2400); }
+  }
+});
+</script>
+</body>
+</html>
